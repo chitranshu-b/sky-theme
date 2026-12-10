@@ -1,49 +1,130 @@
-{%- comment -%} heading uses the typing flash effect (data-sk-flash) {%- endcomment -%}
+{%- comment -%} Instagram / UGC — fan -> scatter -> marquee on desktop, snap slider on mobile. Cards open the Quick View popup (data-qv). {%- endcomment -%}
 {%- assign s = section.settings -%}
-<sky-scatter class="sk-ig" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --ig-bg: {{ s.bg }}; --ig-fg: {{ s.fg }};" data-speed="{{ s.speed }}" data-pause="{{ s.pause_on_hover }}" data-gap="{{ s.gap }}">
-  <div class="sk-container sk-ig__head">
-    <h2 class="sk-ig__title" data-sk-flash>{{ s.heading }}</h2>
-    <p class="sk-ig__text" data-sk-reveal>{{ s.text }}</p>
+{%- assign n = s.count | default: 6 -%}
+<div class="sk-ig" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --sk-pt-m: {{ s.pt_m }}px; --sk-pb-m: {{ s.pb_m }}px; --ig-bg: {{ s.bg }}; --ig-fg: {{ s.fg }}; --ig-gap: {{ s.gap }}px;">
+  <div class="sk-ig__head">
+    <h2 class="sk-ig__title" data-sk-flash>{{ s.heading | escape }}</h2>
+    {%- if s.text != blank -%}<p class="sk-ig__text" data-sk-reveal>{{ s.text | escape | newline_to_br }}</p>{%- endif -%}
   </div>
 
-  <div class="sk-ig__viewport" data-viewport>
+  <sky-scatter class="sk-ig__desk" data-speed="{{ s.speed }}" data-pause="{{ s.pause_on_hover }}">
     <div class="sk-ig__track" data-track>
-      {%- for block in section.blocks -%}
-        {%- assign b = block.settings -%}
-        <figure class="sk-ig__card" data-card {{ block.shopify_attributes }}>
-          {%- if b.image != blank -%}
-            <img src="{{ b.image | image_url: width: 700 }}" alt="{{ b.image.alt | escape }}" width="700" height="{{ 700 | divided_by: b.image.aspect_ratio | round }}" loading="lazy" draggable="false">
-          {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'sk-ph' }}{%- endif -%}
-          <figcaption class="sk-ig__prods">
-            {%- for pr in (1..3) -%}
-              {%- assign key = 'product_' | append: pr -%}
-              {%- assign p = b[key] -%}
-              {%- if p != blank -%}
-                <a href="{{ p.url }}" title="{{ p.title | escape }}">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 90 }}" alt="{{ p.title | escape }}" width="30" height="30" loading="lazy" draggable="false">{%- endif -%}</a>
-              {%- endif -%}
-            {%- endfor -%}
-          </figcaption>
-          {%- if b.link != blank -%}<a class="sk-ig__open" href="{{ b.link }}" target="_blank" rel="noopener" aria-label="Open post"></a>{%- endif -%}
-        </figure>
+      {%- for i in (1..n) -%}
+        {%- assign key_i = 'image_' | append: i -%}
+        {%- assign key_l = 'link_' | append: i -%}
+        {%- assign img = s[key_i] -%}
+        {%- assign link = s[key_l] -%}
+        {%- assign handle = '' -%}
+        {%- assign p = nil -%}
+        {%- if link contains '/products/' -%}
+          {%- assign handle = link | split: '/products/' | last | split: '?' | first | split: '#' | first | split: '/' | first -%}
+          {%- assign p = all_products[handle] -%}
+        {%- endif -%}
+        <div class="sk-ig__card" data-card{% if handle != blank %} data-qv="{{ handle }}"{% endif %}>
+          <div class="sk-ig__media">
+            {%- if img != blank -%}
+              <img src="{{ img | image_url: width: 750 }}" alt="{{ img.alt | default: 'Instagram post' | escape }}" width="750" height="{{ 750 | divided_by: img.aspect_ratio | round }}" loading="lazy" draggable="false">
+            {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'sk-ph' }}{%- endif -%}
+          </div>
+          {%- if handle != blank -%}
+            <div class="sk-ig__ov">
+              <div class="sk-ig__ovin">
+                {%- if p.featured_image -%}
+                  <div class="sk-ig__story"><span class="sk-ig__thumb"><img src="{{ p.featured_image | image_url: width: 120 }}" alt="{{ p.title | escape }}" width="60" height="60" loading="lazy" draggable="false"></span></div>
+                {%- endif -%}
+                <div class="sk-ig__btnwrap"><button type="button" class="sk-ig__btn" tabindex="-1">View products</button></div>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </sky-scatter>
+
+  <div class="sk-ig__mob">
+    <div class="sk-ig__slides" data-slides>
+      {%- for i in (1..n) -%}
+        {%- assign key_i = 'image_' | append: i -%}
+        {%- assign key_l = 'link_' | append: i -%}
+        {%- assign img = s[key_i] -%}
+        {%- assign link = s[key_l] -%}
+        {%- assign handle = '' -%}
+        {%- assign p = nil -%}
+        {%- if link contains '/products/' -%}
+          {%- assign handle = link | split: '/products/' | last | split: '?' | first | split: '#' | first | split: '/' | first -%}
+          {%- assign p = all_products[handle] -%}
+        {%- endif -%}
+        <div class="sk-ig__slide" data-slide{% if handle != blank %} data-qv="{{ handle }}"{% endif %}>
+          <div class="sk-ig__media">
+            {%- if img != blank -%}
+              <img src="{{ img | image_url: width: 750 }}" alt="{{ img.alt | default: 'Instagram post' | escape }}" width="750" height="{{ 750 | divided_by: img.aspect_ratio | round }}" loading="lazy" draggable="false">
+            {%- else -%}{{ 'lifestyle-1' | placeholder_svg_tag: 'sk-ph' }}{%- endif -%}
+          </div>
+          {%- if handle != blank and p != blank -%}
+            <div class="sk-ig__pcard">
+              {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 120 }}" alt="{{ p.title | escape }}" width="50" height="60" loading="lazy" draggable="false">{%- endif -%}
+              <span class="sk-ig__pinfo"><span class="sk-ig__ptitle">{{ p.title | escape }}</span><span class="sk-ig__pprice">{{ p.price | money }}</span></span>
+            </div>
+          {%- endif -%}
+        </div>
       {%- endfor -%}
     </div>
   </div>
-</sky-scatter>
+</div>
 
 {% stylesheet %}
-  sky-scatter { display: block; background: var(--ig-bg, #000); color: var(--ig-fg, #fff); overflow: hidden; padding: var(--sk-pt, 70px) 0 var(--sk-pb, 80px); }
-  .sk-ig__head { display: grid; justify-items: center; text-align: center; gap: 16px; }
-  .sk-ig__title { color: var(--ig-fg, #fff); font-size: clamp(34px, 5vw, 64px); font-weight: 500; }
-  .sk-ig__text { max-width: 340px; font-size: 14px; }
-  .sk-ig__viewport { position: relative; width: 100%; margin-top: 44px; overflow: hidden; }
-  .sk-ig__track { position: relative; width: 100%; height: var(--ig-h, 360px); }
-  .sk-ig__card { position: absolute; left: 0; top: 0; width: var(--ig-w, 270px); height: var(--ig-h, 360px); margin: 0; border-radius: 12px; overflow: hidden; background: #222; box-shadow: 0 18px 36px rgba(0,0,0,.4); will-change: transform; transform-origin: 50% 100%; user-select: none; }
-  .sk-ig__card img, .sk-ig__card .sk-ph { width: 100%; height: 100%; object-fit: cover; }
-  .sk-ig__prods { position: absolute; left: 10px; bottom: 10px; display: flex; }
-  .sk-ig__prods a { width: 32px; height: 32px; margin-right: -8px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: #fff; }
-  .sk-ig__prods img { width: 100%; height: 100%; object-fit: cover; }
-  .sk-ig__open { position: absolute; inset: 0 0 48px 0; }
-  @media (max-width: 749px) { sky-scatter { padding: min(var(--sk-pt, 70px), 48px) 0 min(var(--sk-pb, 80px), 56px); } }
+  .sk-ig { background: var(--ig-bg, #000); color: var(--ig-fg, #fff); overflow: hidden; padding: var(--sk-pt, 80px) 0 var(--sk-pb, 60px); }
+  .sk-ig__head { max-width: var(--sk-max); margin: 0 auto; padding: 0 25px 40px; text-align: center; }
+  .sk-ig__title { margin: 0; color: var(--ig-fg, #fff); font-family: var(--sk-font-head); font-size: 54px; line-height: 1.2; font-weight: 600; letter-spacing: -.4px; }
+  .sk-ig__text { margin: 15px 0 0; font-size: 16px; line-height: 24px; }
+  @media (max-width: 1024px) { .sk-ig__title { font-size: 38px; } }
+  @media (max-width: 767px) {
+    .sk-ig { padding: var(--sk-pt-m, 40px) 0 var(--sk-pb-m, 0px); }
+    .sk-ig__head { padding: 0 15px 20px; }
+    .sk-ig__title { font-size: 26px; }
+    .sk-ig__text { margin-top: 10px; font-size: 12px; line-height: 16.2px; }
+  }
+
+  /* desktop / tablet: fan -> scatter -> marquee */
+  .sk-ig__desk { display: none; }
+  @media (min-width: 768px) { .sk-ig__desk { display: block; width: 100%; overflow: hidden; padding-bottom: 30px; } .sk-ig__mob { display: none; } }
+  .sk-ig__track { position: relative; width: 100%; }
+  .sk-ig__card { position: absolute; left: 0; top: 0; width: 160px; border-radius: 10px; overflow: hidden; display: block; color: inherit; backface-visibility: hidden; cursor: pointer; }
+  @media (min-width: 1025px) { .sk-ig__card { width: 235px; } }
+  .sk-ig__card.is-scattering { will-change: transform; }
+  .sk-ig__media { position: relative; aspect-ratio: 3 / 4; background: #f5efea; overflow: hidden; }
+  .sk-ig__media img, .sk-ig__media .sk-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sk-ig__track.is-running { display: flex; flex-direction: row; flex-wrap: nowrap; width: max-content; transform: translate3d(var(--ms, 0px), 0, 0); animation: var(--ma) var(--md, 20s) linear infinite; will-change: transform; backface-visibility: hidden; }
+  .sk-ig__track.is-running .sk-ig__card { position: relative !important; left: auto !important; top: auto !important; transform: none !important; margin-right: var(--ig-gap, 20px) !important; flex-shrink: 0 !important; opacity: 1 !important; pointer-events: auto !important; }
+  @keyframes ig-rtl { 0% { transform: translate3d(var(--ms, 0px), 0, 0); } to { transform: translate3d(var(--me, -50%), 0, 0); } }
+  @media (prefers-reduced-motion: reduce) { .sk-ig__track.is-running { animation: none; } }
+
+  .sk-ig__ov { position: absolute; inset: 10px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; overflow: hidden; z-index: 2; pointer-events: none; }
+  .sk-ig__ovin { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .sk-ig__story { display: flex; align-items: center; justify-content: flex-start; width: 100%; }
+  .sk-ig__thumb { width: 36px; height: 36px; border: 1.6px solid #fff; border-radius: 50%; overflow: hidden; display: block; background: #fff; transition: .5s cubic-bezier(.3, 1, .3, 1); }
+  .sk-ig__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sk-ig__btnwrap { width: 100%; }
+  .sk-ig__btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 36px; padding: 4px 10px; border: 0; border-radius: 40px; background: #fff; color: #000; font-family: var(--sk-font-head); font-size: 12px; line-height: 12px; font-weight: 600; letter-spacing: -.4px; text-transform: capitalize; pointer-events: auto; cursor: pointer; }
+  @media (hover: hover) and (pointer: fine) {
+    .sk-ig__ovin { transform: translateY(44px); transition: .5s cubic-bezier(.3, 1, .3, 1); }
+    .sk-ig__card:hover .sk-ig__ovin { transform: translateY(0); }
+    .sk-ig__media img, .sk-ig__media .sk-ph { transition: filter .35s cubic-bezier(.16, 1, .3, 1), transform .35s cubic-bezier(.16, 1, .3, 1); }
+  }
+  @media (hover: none), (pointer: coarse) { .sk-ig__ovin { transform: none; } }
+
+  /* mobile: snap slider */
+  .sk-ig__mob { display: block; }
+  .sk-ig__slides { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 15px; scroll-padding-left: 15px; -webkit-overflow-scrolling: touch; }
+  .sk-ig__slides::-webkit-scrollbar { display: none; }
+  .sk-ig__slide { position: relative; flex: 0 0 calc((100% - 30px - 1px) / 1.1); scroll-snap-align: start; border-radius: 10px; overflow: hidden; color: inherit; transition: transform .5s cubic-bezier(.3, 1, .3, 1); transform-origin: center; cursor: pointer; }
+  .sk-ig__slide.is-side { transform: scaleY(.93); }
+  .sk-ig__pcard { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 10px; width: min(254px, calc(100% - 20px)); height: 70px; padding: 10px; border-radius: 15px; background: #fff; color: #000; z-index: 2; }
+  .sk-ig__pcard img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; flex: none; }
+  .sk-ig__pinfo { display: grid; gap: 4px; min-width: 0; }
+  .sk-ig__ptitle { font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sk-ig__pprice { font-size: 14px; line-height: 18px; font-weight: 600; font-family: var(--sk-font-head); }
+  @media (min-width: 768px) { .sk-ig__mob { display: none; } }
 {% endstylesheet %}
 
 {% javascript %}
@@ -51,126 +132,202 @@
     connectedCallback() {
       if (this.ready) return; this.ready = true;
       var self = this;
-      this.vp = this.querySelector('[data-viewport]');
       this.track = this.querySelector('[data-track]');
-      this.cards = [].slice.call(this.querySelectorAll('[data-card]'));
-      this.n = this.cards.length;
-      if (!this.n) return;
-      this.state = 'stack';           /* stack -> scatter -> loop */
-      this.off = 0; this.paused = false;
-      this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      this.measure();
-      this.layoutStack();
-      window.addEventListener('resize', function () { self.measure(); if (self.state === 'stack') self.layoutStack(); else self.layoutRow(0); });
-
-      if (this.dataset.pause === 'true') {
-        this.vp.addEventListener('mouseenter', function () { self.paused = true; });
-        this.vp.addEventListener('mouseleave', function () { self.paused = false; });
+      this.cards = [].slice.call(this.track.querySelectorAll('[data-card]:not([data-clone])'));
+      if (!this.cards.length) return;
+      this.allCards = this.cards.slice();
+      this.pauseOnHover = this.dataset.pause === 'true';
+      this.overlap = 15; this.dur = 0.5; this.rotRange = 16;
+      this.isScattered = false; this.isTransitioning = false; this.cloned = false; this.metrics = null; this.pauseCount = 0;
+      /* clicks before the row is open just open it (no quick view yet) */
+      this.track.addEventListener('click', function (e) {
+        if (!self.isScattered || self.isTransitioning) { e.preventDefault(); e.stopPropagation(); if (!self.isScattered && !self.isTransitioning) self.scatter(); }
+      }, true);
+      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (!self.isScattered && !self.isTransitioning) self.sync(); }, 150); });
+      requestAnimationFrame(function () { self.sync(); self.initPause(); });
+      /* open automatically when the row reaches the upper 40% of the screen */
+      this.io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) self.scatter(); }); }, { rootMargin: '0px 0px -60% 0px', threshold: 0 });
+      this.io.observe(this);
+    }
+    disconnectedCallback() { if (this.io) this.io.disconnect(); }
+    read() {
+      var sp = parseFloat(getComputedStyle(this).getPropertyValue('--ig-gap') || getComputedStyle(this.parentNode).getPropertyValue('--ig-gap'));
+      this.spacing = isFinite(sp) ? sp : 0;
+      this.cw = this.cards[0].offsetWidth || (window.innerWidth <= 1024 ? 160 : 235);
+      this.cwidth = this.offsetWidth || this.track.offsetWidth || window.innerWidth;
+      this.ch = this.cards[0].offsetHeight || 0;
+    }
+    calc() {
+      var n = this.cards.length, step = this.cw + this.spacing, total = n * step;
+      var K = Math.max(1, Math.ceil(this.cwidth / total));
+      return { n: n, cw: this.cw, step: step, total: total, W: this.cwidth, K: K, groups: Math.max(1, 2 * K - 1), dist: K * total };
+    }
+    sync() {
+      this.read();
+      var m = this.calc(), old = this.metrics;
+      var rebuild = !this.cloned || !old || old.groups !== m.groups || old.K !== m.K || old.step !== m.step;
+      this.metrics = m;
+      if (rebuild) { this.removeClones(); this.cloned = false; this.buildClones(m); }
+      if (this.ch > 0) this.track.style.height = this.ch + 'px';
+      if (!this.isScattered && !this.isTransitioning) this.initDeck();
+    }
+    removeClones() { [].slice.call(this.track.querySelectorAll('[data-clone]')).forEach(function (c) { c.remove(); }); this.allCards = this.cards.slice(); }
+    buildClones(m) {
+      this.cloned = true;
+      var frag = document.createDocumentFragment();
+      for (var g = 0; g < m.groups; g++) for (var i = 0; i < m.n; i++) {
+        var c = this.cards[i].cloneNode(true);
+        c.setAttribute('data-clone', 'true'); c.setAttribute('aria-hidden', 'true');
+        [].slice.call(c.querySelectorAll('button, a')).forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+        frag.appendChild(c);
       }
-      /* open automatically once the whole card area is on screen (no click needed) */
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting && self.state === 'stack') { io.disconnect(); self.scatter(); } });
-      }, { threshold: 0.9 });
-      io.observe(this.vp);
-      this.io = io;
+      this.track.appendChild(frag);
+      this.allCards = [].slice.call(this.track.querySelectorAll('[data-card]'));
     }
-    measure() {
-      var vw = this.vp.clientWidth, w = vw < 750 ? Math.min(210, vw * 0.56) : Math.min(290, vw * 0.22);
-      this.cw = w; this.ch = Math.round(w * 4 / 3);
-      this.gap = +this.dataset.gap || 20;
-      this.step = this.cw + this.gap;
-      this.style.setProperty('--ig-w', this.cw + 'px'); this.style.setProperty('--ig-h', this.ch + 'px');
-      /* make sure the loop is long enough to cover the screen: clone cards if needed */
-      var need = Math.ceil(vw / this.step) + 2;
-      if (!this.cloned) { this.originals = this.cards.slice(); }
-      var guard = 0;
-      while (this.cards.length < need && guard++ < 6) {
-        for (var i = 0; i < this.originals.length; i++) { var c = this.originals[i].cloneNode(true); c.setAttribute('data-clone', ''); c.setAttribute('aria-hidden', 'true'); this.track.appendChild(c); this.cards.push(c); }
-        this.cloned = true;
-      }
-      this.total = this.cards.length * this.step;
-    }
-    layoutStack() {
-      var cx = (this.vp.clientWidth - this.cw) / 2;
-      this.cards.forEach(function (c, i) {
-        var k = Math.min(i, 5);
-        c.style.transition = 'none';
-        c.style.zIndex = String(50 - i);
-        c.style.opacity = i > 5 ? '0' : '1';
-        c.style.transform = 'translate3d(' + (cx + k * 15) + 'px,' + (k * 4) + 'px,0) rotate(' + (k * 4) + 'deg) scale(' + (1 - k * 0.012).toFixed(3) + ')';
-      }, this);
-    }
-    pos(i) {
-      var x = i * this.step + this.off;
-      var m = ((x % this.total) + this.total) % this.total;      /* wrap into [0, total) */
-      return m - this.step;                                       /* start one card off-screen on the left */
-    }
-    layoutRow(delay) {
-      var self = this;
-      this.cards.forEach(function (c, i) {
-        c.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1) ' + (delay ? i * 40 : 0) + 'ms, opacity .4s';
-        c.style.opacity = '1';
-        c.style.transform = 'translate3d(' + self.pos(i) + 'px,0,0) rotate(0deg) scale(1)';
+    rowStart() { return this.metrics.W / 2 - (this.metrics.total - this.spacing) / 2; }
+    isDeck(i) { return i < Math.min(5, this.metrics.n) && !this.allCards[i].hasAttribute('data-clone'); }
+    initDeck() {
+      var m = this.metrics; if (!m) return;
+      var deck = Math.min(5, m.n), baseX = m.W / 2 - m.cw / 2, rs = this.rowStart(), self = this;
+      this.allCards.forEach(function (card, i) {
+        card.style.left = '0px'; card.style.top = '0px';
+        var tf;
+        if (self.isDeck(i)) {
+          var factor = (deck - 1) / 2 - i, ratio = deck > 1 ? (deck - 1 - i) / (deck - 1) : 0;
+          tf = 'translate3d(' + (baseX + factor * self.overlap) + 'px, ' + (ratio * ratio * 24) + 'px, 0px) rotate(' + (ratio * self.rotRange) + 'deg) scale(0.92)';
+          card.style.zIndex = String(10 + i); card.style.pointerEvents = 'auto';
+        } else {
+          tf = 'translate3d(' + (rs + i * m.step + m.W) + 'px, 0px, 0px) rotate(0deg) scale(1)';
+          card.style.zIndex = '1'; card.style.pointerEvents = 'none';
+        }
+        card.style.transform = tf; card.dataset.fanned = tf;
       });
     }
-    scatter() {
-      var self = this;
-      this.state = 'scatter';
-      this.off = (this.vp.clientWidth - this.cw) / 2 - 0 * this.step;
-      /* start the row so the first card sits at the left edge area, like the demo */
-      this.off = this.gap;
-      this.layoutRow(true);
-      var wait = 600 + Math.min(this.cards.length, 10) * 40 + 100;
-      setTimeout(function () { self.startLoop(); }, this.reduce ? 0 : wait);
+    delayFor(i, n) {
+      var half = Math.floor(n / 2), st = this.dur * 0.035;
+      return i < half ? (half - 1 - i) * st : this.dur * 0.6 + (i - half) * st;
     }
-    startLoop() {
-      var self = this;
-      this.state = 'loop';
-      this.cards.forEach(function (c) { c.style.transition = 'none'; });
-      if (this.reduce) return;
-      var last = performance.now();
-      var speed = (+this.dataset.speed || 3) * 18;     /* px per second */
-      (function frame(t) {
-        var dt = Math.min(64, t - last); last = t;
-        if (!self.paused && self.isConnected) {
-          self.off -= speed * dt / 1000;                 /* right-to-left */
-          for (var i = 0; i < self.cards.length; i++) self.cards[i].style.transform = 'translate3d(' + self.pos(i).toFixed(1) + 'px,0,0)';
+    scatter() {
+      if (this.isTransitioning || this.isScattered || !this.metrics) return;
+      var self = this, m = this.metrics;
+      this.isTransitioning = true; this.classList.add('scattered');
+      var rs = this.rowStart(), deck = Math.min(5, m.n);
+      var centerIdx = Math.floor((deck - 1) / 2), cc = this.allCards[centerIdx];
+      var centerTf = (cc && (cc.dataset.fanned || cc.style.transform)) || '';
+      for (var j = deck; j < m.n; j++) { var c0 = this.allCards[j]; c0.style.transform = centerTf; c0.style.zIndex = '5'; c0.style.pointerEvents = 'none'; }
+      requestAnimationFrame(function () {
+        var proms = [];
+        for (var i = 0; i < m.n; i++) {
+          (function (i) {
+            var card = self.allCards[i];
+            var end = 'translate3d(' + (rs + i * m.step) + 'px, 0px, 0px) rotate(0deg) scale(1)';
+            var start = i < deck ? (card.dataset.fanned || card.style.transform) : centerTf;
+            card.style.zIndex = i < deck ? String(10 + i) : '8'; card.style.pointerEvents = i < deck ? 'auto' : 'none';
+            card.style.transform = start;
+            var d = self.delayFor(i, m.n);
+            var a = card.animate([{ transform: start }, { transform: end }], { duration: self.dur * 1000, delay: d * 1000, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+            proms.push(a.finished.then(function () { card.style.transform = end; }));
+          })(i);
         }
-        if (self.isConnected) requestAnimationFrame(frame);
-      })(last);
+        Promise.all(proms).then(function () {
+          requestAnimationFrame(function () {
+            self.isTransitioning = false; self.isScattered = true;
+            self.track.style.setProperty('--ms', rs + 'px');
+            self.track.style.setProperty('--me', (rs - m.dist) + 'px');
+            var pxs = (parseFloat(self.dataset.speed) || 4) * 0.4 * 60;
+            self.track.style.setProperty('--md', (m.dist / pxs) + 's');
+            self.track.style.setProperty('--ma', 'ig-rtl');
+            self.track.classList.add('is-running');
+            self.allCards.forEach(function (c) { c.getAnimations().forEach(function (an) { an.cancel(); }); c.removeAttribute('style'); c.removeAttribute('data-fanned'); });
+          });
+        });
+      });
+    }
+    pause() { if (!this.isScattered || !this.track.classList.contains('is-running')) return; this.pauseCount++; if (this.pauseCount === 1) this.track.style.animationPlayState = 'paused'; }
+    resume() { if (!this.isScattered || !this.track.classList.contains('is-running')) return; this.pauseCount = Math.max(0, this.pauseCount - 1); if (this.pauseCount === 0) this.track.style.animationPlayState = 'running'; }
+    initPause() {
+      var self = this;
+      if (!this.pauseOnHover || !window.matchMedia('(hover: hover)').matches) return;
+      this.track.addEventListener('mouseenter', function () { self.pause(); });
+      this.track.addEventListener('mouseleave', function () { self.resume(); });
     }
   }
   if (!customElements.get('sky-scatter')) customElements.define('sky-scatter', SkyScatter);
+
+  /* mobile slider: side slides are slightly squashed, like Sky */
+  (function () {
+    function init(root) {
+      var box = root.querySelector('[data-slides]'); if (!box || box.__ig) return; box.__ig = true;
+      var slides = [].slice.call(box.querySelectorAll('[data-slide]'));
+      function mark() {
+        var w = slides[0] ? slides[0].offsetWidth + 10 : 1, a = Math.round(box.scrollLeft / w);
+        slides.forEach(function (s, i) { s.classList.toggle('is-side', i !== a); });
+      }
+      box.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true }); mark();
+    }
+    function all() { [].slice.call(document.querySelectorAll('.sk-ig')).forEach(init); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+    document.addEventListener('shopify:section:load', all);
+  })();
 {% endjavascript %}
 
 {% schema %}
 {
   "name": "Instagram / UGC",
   "settings": [
-    { "type": "header", "content": "Spacing" },
-    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 70 },
-    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Discover More on Instagram" },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Discover trending outfits and stylish picks loved by our fashion community." },
+    { "type": "textarea", "id": "text", "label": "Text (new line = line break)", "default": "Discover trending outfits and stylish picks loved by our\nfashion community." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 60 },
+    { "type": "range", "id": "pt_m", "label": "Top padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pb_m", "label": "Bottom padding (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "header", "content": "Animation" },
     { "type": "range", "id": "speed", "label": "Slide speed", "min": 1, "max": 10, "step": 1, "default": 3 },
     { "type": "range", "id": "gap", "label": "Gap between cards", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
     { "type": "checkbox", "id": "pause_on_hover", "label": "Pause on hover", "default": true },
+    { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg", "label": "Background", "default": "#000000" },
-    { "type": "color", "id": "fg", "label": "Text", "default": "#ffffff" }
+    { "type": "color", "id": "fg", "label": "Text", "default": "#ffffff" },
+    { "type": "header", "content": "Photos" },
+    { "type": "range", "id": "count", "label": "Number of photos", "min": 1, "max": 12, "step": 1, "default": 6, "info": "Pick how many cards you want, then fill the photo and product link of each card below." },
+    { "type": "header", "content": "Card 1", "visible_if": "{{ section.settings.count >= 1 }}" },
+    { "type": "image_picker", "id": "image_1", "label": "Photo 1", "visible_if": "{{ section.settings.count >= 1 }}" },
+    { "type": "url", "id": "link_1", "label": "Product link 1 (pick the product)", "visible_if": "{{ section.settings.count >= 1 }}" },
+    { "type": "header", "content": "Card 2", "visible_if": "{{ section.settings.count >= 2 }}" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo 2", "visible_if": "{{ section.settings.count >= 2 }}" },
+    { "type": "url", "id": "link_2", "label": "Product link 2 (pick the product)", "visible_if": "{{ section.settings.count >= 2 }}" },
+    { "type": "header", "content": "Card 3", "visible_if": "{{ section.settings.count >= 3 }}" },
+    { "type": "image_picker", "id": "image_3", "label": "Photo 3", "visible_if": "{{ section.settings.count >= 3 }}" },
+    { "type": "url", "id": "link_3", "label": "Product link 3 (pick the product)", "visible_if": "{{ section.settings.count >= 3 }}" },
+    { "type": "header", "content": "Card 4", "visible_if": "{{ section.settings.count >= 4 }}" },
+    { "type": "image_picker", "id": "image_4", "label": "Photo 4", "visible_if": "{{ section.settings.count >= 4 }}" },
+    { "type": "url", "id": "link_4", "label": "Product link 4 (pick the product)", "visible_if": "{{ section.settings.count >= 4 }}" },
+    { "type": "header", "content": "Card 5", "visible_if": "{{ section.settings.count >= 5 }}" },
+    { "type": "image_picker", "id": "image_5", "label": "Photo 5", "visible_if": "{{ section.settings.count >= 5 }}" },
+    { "type": "url", "id": "link_5", "label": "Product link 5 (pick the product)", "visible_if": "{{ section.settings.count >= 5 }}" },
+    { "type": "header", "content": "Card 6", "visible_if": "{{ section.settings.count >= 6 }}" },
+    { "type": "image_picker", "id": "image_6", "label": "Photo 6", "visible_if": "{{ section.settings.count >= 6 }}" },
+    { "type": "url", "id": "link_6", "label": "Product link 6 (pick the product)", "visible_if": "{{ section.settings.count >= 6 }}" },
+    { "type": "header", "content": "Card 7", "visible_if": "{{ section.settings.count >= 7 }}" },
+    { "type": "image_picker", "id": "image_7", "label": "Photo 7", "visible_if": "{{ section.settings.count >= 7 }}" },
+    { "type": "url", "id": "link_7", "label": "Product link 7 (pick the product)", "visible_if": "{{ section.settings.count >= 7 }}" },
+    { "type": "header", "content": "Card 8", "visible_if": "{{ section.settings.count >= 8 }}" },
+    { "type": "image_picker", "id": "image_8", "label": "Photo 8", "visible_if": "{{ section.settings.count >= 8 }}" },
+    { "type": "url", "id": "link_8", "label": "Product link 8 (pick the product)", "visible_if": "{{ section.settings.count >= 8 }}" },
+    { "type": "header", "content": "Card 9", "visible_if": "{{ section.settings.count >= 9 }}" },
+    { "type": "image_picker", "id": "image_9", "label": "Photo 9", "visible_if": "{{ section.settings.count >= 9 }}" },
+    { "type": "url", "id": "link_9", "label": "Product link 9 (pick the product)", "visible_if": "{{ section.settings.count >= 9 }}" },
+    { "type": "header", "content": "Card 10", "visible_if": "{{ section.settings.count >= 10 }}" },
+    { "type": "image_picker", "id": "image_10", "label": "Photo 10", "visible_if": "{{ section.settings.count >= 10 }}" },
+    { "type": "url", "id": "link_10", "label": "Product link 10 (pick the product)", "visible_if": "{{ section.settings.count >= 10 }}" },
+    { "type": "header", "content": "Card 11", "visible_if": "{{ section.settings.count >= 11 }}" },
+    { "type": "image_picker", "id": "image_11", "label": "Photo 11", "visible_if": "{{ section.settings.count >= 11 }}" },
+    { "type": "url", "id": "link_11", "label": "Product link 11 (pick the product)", "visible_if": "{{ section.settings.count >= 11 }}" },
+    { "type": "header", "content": "Card 12", "visible_if": "{{ section.settings.count >= 12 }}" },
+    { "type": "image_picker", "id": "image_12", "label": "Photo 12", "visible_if": "{{ section.settings.count >= 12 }}" },
+    { "type": "url", "id": "link_12", "label": "Product link 12 (pick the product)", "visible_if": "{{ section.settings.count >= 12 }}" }
   ],
-  "blocks": [
-    {
-      "type": "post", "name": "Post",
-      "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo" },
-        { "type": "url", "id": "link", "label": "Instagram post link (optional)" },
-        { "type": "product", "id": "product_1", "label": "Product worn 1" },
-        { "type": "product", "id": "product_2", "label": "Product worn 2" },
-        { "type": "product", "id": "product_3", "label": "Product worn 3" }
-      ]
-    }
-  ],
-  "max_blocks": 16,
-  "presets": [{ "name": "Instagram / UGC", "blocks": [{ "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }] }]
+  "presets": [{ "name": "Instagram / UGC" }]
 }
 {% endschema %}

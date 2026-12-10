@@ -433,78 +433,19 @@
     },
     "instagram": {
       "type": "sky-instagram-stack",
-      "blocks": {
-        "g1": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g2": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g3": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g4": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g5": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g6": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        }
-      },
-      "block_order": [
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "g5",
-        "g6"
-      ],
       "settings": {
         "heading": "Discover More on Instagram",
-        "text": "Discover trending outfits and stylish picks loved by our fashion community.",
+        "text": "Discover trending outfits and stylish picks loved by our\nfashion community.",
+        "pt": 80,
+        "pb": 60,
+        "pt_m": 40,
+        "pb_m": 0,
         "speed": 3,
         "gap": 20,
         "pause_on_hover": true,
         "bg": "#000000",
-        "fg": "#ffffff"
+        "fg": "#ffffff",
+        "count": 6
       }
     },
     "brands": {
