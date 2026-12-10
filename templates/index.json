@@ -408,15 +408,24 @@
       "blocks": {
         "i1": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3_fddda82f-8dde-41ef-b033-d4f9dcd967c1.png",
+            "link": ""
+          }
         },
         "i2": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/1_fc2437b1-6e53-4f01-b855-ecb258cf2771.png",
+            "link": ""
+          }
         },
         "i3": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/7_ae090e9c-140c-4135-8e53-82b5fd3d859a.jpg",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -445,7 +454,19 @@
         "pause_on_hover": true,
         "bg": "#000000",
         "fg": "#ffffff",
-        "count": 6
+        "count": 6,
+        "link_1": "",
+        "link_2": "",
+        "link_3": "",
+        "link_4": "",
+        "link_5": "",
+        "link_6": "",
+        "link_7": "",
+        "link_8": "",
+        "link_9": "",
+        "link_10": "",
+        "link_11": "",
+        "link_12": ""
       }
     },
     "brands": {
