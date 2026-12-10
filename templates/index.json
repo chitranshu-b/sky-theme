@@ -509,54 +509,10 @@
     },
     "brands": {
       "type": "sky-brand-list",
-      "blocks": {
-        "b1": {
-          "type": "brand",
-          "settings": {
-            "name": "Solène",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        },
-        "b2": {
-          "type": "brand",
-          "settings": {
-            "name": "Urbanmuse",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        },
-        "b3": {
-          "type": "brand",
-          "settings": {
-            "name": "Lenora",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        },
-        "b4": {
-          "type": "brand",
-          "settings": {
-            "name": "Elira",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ],
       "settings": {
         "pt": 28,
         "pb": 40,
-        "heading": "Shop By Brand",
+        "heading": "Our Happy Customers",
         "bg": "#000000",
         "fg": "#ffffff"
       }
