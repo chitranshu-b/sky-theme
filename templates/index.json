@@ -425,10 +425,10 @@
         "i3"
       ],
       "settings": {
-        "heading": "Discover fashion designed to empower, inspire, and celebrate your unique sense of style.",
+        "heading": "Discover fashion designed to\nempower, inspire, and celebrate\nyour unique sense of style.",
         "text": "Made for real life, each piece blends everyday comfort with timeless style and thoughtful details, designed pieces that bring comfort and confidence to everyday dressing.",
-        "pt": 80,
-        "pb": 80
+        "pt": 100,
+        "pb": 100
       }
     },
     "instagram": {
