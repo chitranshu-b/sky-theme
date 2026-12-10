@@ -52,7 +52,44 @@
   Sky.scrollTo = function (y) { if (window.lenis) window.lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); };
 
   /* ---------- reveal on scroll + word split ---------- */
+  /* heading typing effect: each word appears (150ms apart) in the flash colour, then returns to its own colour */
+  function initFlash() {
+    var heads = document.querySelectorAll('[data-sk-flash]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    heads.forEach(function (el) {
+      if (el.dataset.skFlashReady) return;
+      el.dataset.skFlashReady = '1';
+      var frag = document.createDocumentFragment();
+      el.childNodes.forEach(function (n) {
+        if (n.nodeName === 'BR') { frag.appendChild(document.createElement('br')); return; }
+        (n.textContent || '').trim().split(/\s+/).forEach(function (w) {
+          if (!w) return;
+          var s = document.createElement('span'); s.className = 'sk-fw'; s.textContent = w;
+          if (frag.lastChild && frag.lastChild.nodeName !== 'BR') frag.appendChild(document.createTextNode(' '));
+          frag.appendChild(s);
+        });
+      });
+      el.textContent = ''; el.appendChild(frag);
+      var words = el.querySelectorAll('.sk-fw');
+      function run() {
+        words.forEach(function (w, i) {
+          if (reduce) { w.classList.add('is-on'); return; }
+          setTimeout(function () {
+            w.classList.add('is-on', 'is-flash');
+            setTimeout(function () { w.classList.remove('is-flash'); }, 120);
+          }, i * 150);
+        });
+      }
+      if (!('IntersectionObserver' in window)) { run(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { io.disconnect(); run(); } });
+      }, { rootMargin: '0px 0px -15% 0px', threshold: 0 });
+      io.observe(el);
+    });
+  }
+
   function initReveal() {
+    initFlash();
     document.querySelectorAll('[data-sk-words]').forEach(function (el) {
       if (el.dataset.skSplit) return;
       el.dataset.skSplit = '1';
