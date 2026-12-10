@@ -54,30 +54,6 @@
             "new_row": false
           }
         },
-        "m4": {
-          "type": "collection",
-          "settings": {
-            "collection": "women-t-shirts",
-            "title": "",
-            "new_row": false
-          }
-        },
-        "m5": {
-          "type": "collection",
-          "settings": {
-            "collection": "marvel-doomsday-collection",
-            "title": "",
-            "new_row": false
-          }
-        },
-        "m6": {
-          "type": "collection",
-          "settings": {
-            "collection": "peek-a-boo-collection",
-            "title": "",
-            "new_row": false
-          }
-        },
         "m7": {
           "type": "collection",
           "settings": {
@@ -116,9 +92,6 @@
         "m1",
         "m2",
         "m3",
-        "m4",
-        "m5",
-        "m6",
         "m7",
         "m10",
         "m8",
@@ -129,6 +102,7 @@
         "link_label": "Explore All Collections",
         "link_url": "shopify://collections/all-products",
         "text_size": 200,
+        "card_height": 160,
         "pt": 48,
         "pb": 0
       }
