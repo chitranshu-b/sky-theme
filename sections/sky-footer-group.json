@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "Footer group",
   "type": "footer",
@@ -5,14 +14,62 @@
     "footer": {
       "type": "sky-footer",
       "blocks": {
-        "c1": { "type": "links", "settings": { "title": "Quick links", "menu": "footer" } },
-        "c2": { "type": "links", "settings": { "title": "Best collections" } },
-        "c3": { "type": "links", "settings": { "title": "Help & support" } },
-        "c4": { "type": "contact", "settings": {} }
+        "c1": {
+          "type": "links",
+          "settings": {
+            "title": "Quick links",
+            "menu": "footer"
+          }
+        },
+        "c2": {
+          "type": "links",
+          "settings": {
+            "title": "Best collections",
+            "menu": "footer-menu-02"
+          }
+        },
+        "c3": {
+          "type": "links",
+          "settings": {
+            "title": "Help & support",
+            "menu": "announcement-menu"
+          }
+        },
+        "c4": {
+          "type": "contact",
+          "settings": {
+            "title": "Contact",
+            "address": "Near Airport, East Wing\nJaipur, Rajasthan - 302017\nINDIA",
+            "link_label": "Get in Touch",
+            "link_url": "shopify://pages/contact-information"
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3", "c4"]
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "pt": 0,
+        "pb": 0,
+        "news_heading": "Join our newsletter",
+        "news_text": "Be the first to know about new collections and exclusive offers.",
+        "bg": "#ffffff",
+        "fg": "#242424"
+      }
     },
-    "bottom": { "type": "sky-footer-bottom", "settings": {} }
+    "bottom": {
+      "type": "sky-footer-bottom",
+      "settings": {
+        "bg": "#ffffff",
+        "fg": "#242424"
+      }
+    }
   },
-  "order": ["footer", "bottom"]
+  "order": [
+    "footer",
+    "bottom"
+  ]
 }
