@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-<sky-float class="sk-ft" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px;">
+<sky-float class="sk-ft" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --ft-bg: url('{%- if s.bg_image != blank -%}{{ s.bg_image | image_url: width: 2000 }}{%- else -%}{{ 'sky-floating-bg.svg' | asset_url }}{%- endif -%}');">
   <div class="sk-container sk-ft__stage">
     <div class="sk-ft__copy">
       <h2 class="sk-ft__words" data-sk-flash>{{ s.heading | escape | newline_to_br }}</h2>
@@ -18,7 +18,7 @@
 </sky-float>
 
 {% stylesheet %}
-  sky-float { display: block; padding: var(--sk-pt, 80px) 0 var(--sk-pb, 80px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%23000' stroke-opacity='.05'%3E%3Cpath d='M-20 80C100 20 160 160 300 100S520 40 640 120M-20 200C120 140 200 280 340 220S540 160 640 240'/%3E%3C/svg%3E") #f2f2f4; overflow-x: clip; overflow-y: visible; }
+  sky-float { display: block; padding: var(--sk-pt, 100px) 0 var(--sk-pb, 100px); background: var(--ft-bg) center / cover no-repeat #f2f2f4; overflow-x: clip; overflow-y: visible; }
   @media (max-width: 767px) { sky-float { padding-top: calc(var(--sk-pt, 100px) * .4); padding-bottom: calc(var(--sk-pb, 100px) * .4); } }
   .sk-ft__stage { position: relative; }
   .sk-ft__copy { position: relative; max-width: 550px; margin: 0 auto; text-align: center; }
@@ -83,6 +83,7 @@
   "settings": [
     { "type": "textarea", "id": "heading", "label": "Heading (new line = line break)", "default": "Discover fashion designed to\nempower, inspire, and celebrate\nyour unique sense of style." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Made for real life, each piece blends everyday comfort with timeless style and thoughtful details, designed pieces that bring comfort and confidence to everyday dressing." },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (optional, replaces default lines)" },
     { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
     { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 }
   ],
