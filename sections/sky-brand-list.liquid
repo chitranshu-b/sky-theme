@@ -22,7 +22,7 @@
                 <span class="sk-br__stars" role="img" aria-label="Rated {{ r }} out of 5">
                   {%- for i in (1..5) -%}
                     {%- assign d = r | minus: forloop.index0 -%}
-                    {%- if d >= 1 -%}{%- assign pct = 100 -%}{%- elsif d >= 0.5 -%}{%- assign pct = 50 -%}{%- else -%}{%- assign pct = 0 -%}{%- endif -%}
+                    {%- assign pct = d | times: 100 | round -%}{%- if pct > 100 -%}{%- assign pct = 100 -%}{%- elsif pct < 0 -%}{%- assign pct = 0 -%}{%- endif -%}
                     <span class="sk-br__star"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sk-br-star-o"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" style="clip-path: inset(0 {{ 100 | minus: pct }}% 0 0)"><use href="#sk-br-star-f"/></svg></span>
                   {%- endfor -%}
                 </span>
