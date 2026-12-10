@@ -445,13 +445,7 @@
         "pause_on_hover": true,
         "bg": "#000000",
         "fg": "#ffffff",
-        "count": 6,
-        "link_1": "/products/marvel-doctor-doom-hell-answers-to-me-men-hoodie",
-        "link_2": "/products/marvel-doctor-doom-loki-god-of-mischief-oversized-women-hoodie",
-        "link_3": "/products/marvel-doctor-doom-loki-god-of-mischief-oversized-hoodie",
-        "link_4": "/products/marvel-doctor-doom-tva-loki-oversized-women-hoodie",
-        "link_5": "/products/marvel-doctor-doom-tva-loki-oversized-hoodie",
-        "link_6": "/products/marvel-doctor-doom-loki-laufeyson-oversized-women-hoodie"
+        "count": 6
       }
     },
     "brands": {
