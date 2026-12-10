@@ -18,10 +18,10 @@
 </sky-float>
 
 {% stylesheet %}
-  sky-float { display: block; padding: var(--sk-pt, 80px) 0 var(--sk-pb, 80px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%23000' stroke-opacity='.05'%3E%3Cpath d='M-20 80C100 20 160 160 300 100S520 40 640 120M-20 200C120 140 200 280 340 220S540 160 640 240'/%3E%3C/svg%3E") #f2f2f4; overflow: hidden; }
+  sky-float { display: block; padding: var(--sk-pt, 80px) 0 var(--sk-pb, 80px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%23000' stroke-opacity='.05'%3E%3Cpath d='M-20 80C100 20 160 160 300 100S520 40 640 120M-20 200C120 140 200 280 340 220S540 160 640 240'/%3E%3C/svg%3E") #f2f2f4; overflow-x: clip; overflow-y: visible; }
   @media (max-width: 767px) { sky-float { padding-top: calc(var(--sk-pt, 100px) * .4); padding-bottom: calc(var(--sk-pb, 100px) * .4); } }
   .sk-ft__stage { position: relative; }
-  .sk-ft__copy { position: relative; z-index: 3; max-width: 550px; margin: 0 auto; text-align: center; }
+  .sk-ft__copy { position: relative; max-width: 550px; margin: 0 auto; text-align: center; }
   @media (min-width: 1025px) { .sk-ft__copy { max-width: 800px; } }
   .sk-ft__words { font-size: 22px; line-height: 1.2; font-weight: 600; color: #000; margin: 0; word-break: break-word; }
   @media (min-width: 768px) { .sk-ft__words { font-size: 30px; } }
@@ -29,7 +29,7 @@
   .sk-ft__text { margin-top: 15px; font-size: 12px; line-height: 1.35; }
   .sk-ft__text p { margin: 0; }
   @media (min-width: 768px) { .sk-ft__text { margin-top: 24px; font-size: 16px; line-height: 24px; } }
-  .sk-ft__imgs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; margin-top: 20px; }
+  .sk-ft__imgs { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; margin-top: 20px; }
   @media (min-width: 768px) { .sk-ft__imgs { column-gap: 20px; margin-top: 60px; } }
   @media (min-width: 1200px) { .sk-ft__imgs { column-gap: 40px; } }
   .sk-ft__img { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 10px; background: #f2f2f4; will-change: transform; }
