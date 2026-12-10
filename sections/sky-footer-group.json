@@ -5,7 +5,7 @@
     "footer": {
       "type": "sky-footer",
       "blocks": {
-        "c1": { "type": "links", "settings": { "title": "Quick links" } },
+        "c1": { "type": "links", "settings": { "title": "Quick links", "menu": "footer" } },
         "c2": { "type": "links", "settings": { "title": "Best collections" } },
         "c3": { "type": "links", "settings": { "title": "Help & support" } },
         "c4": { "type": "contact", "settings": {} }
