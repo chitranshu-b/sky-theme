@@ -101,8 +101,8 @@
         "heading": "Discover Signature Collections",
         "link_label": "Explore All Collections",
         "link_url": "shopify://collections/all-products",
-        "text_size": 200,
-        "card_height": 160,
+        "text_size": 250,
+        "card_height": 150,
         "pt": 48,
         "pb": 0
       }
