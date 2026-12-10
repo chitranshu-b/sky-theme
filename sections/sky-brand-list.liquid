@@ -5,12 +5,29 @@
 {%- elsif customers != blank -%}
 <section class="sk-br" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --br-bg: {{ s.bg }}; --br-fg: {{ s.fg }};">
   <div class="sk-container">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <path id="sk-br-star-o" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" fill="var(--br-bg, #000)" stroke="var(--br-fg, #fff)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path id="sk-br-star-f" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" fill="var(--br-fg, #fff)" stroke="var(--br-fg, #fff)" stroke-width="1.6" stroke-linejoin="round"/>
+    </defs></svg>
     <h2 class="sk-br__title">{{ s.heading }}</h2>
     <ul class="sk-br__list">
       {%- for c in customers limit: 9 -%}
+        {%- assign handle = c.url | split: '/products/' | last | split: '?' | first -%}
         <li data-sk-reveal>
-          <a href="{{ c.url | default: '#' }}">
-            <span class="sk-br__name">{{ c.name | escape }}</span>
+          <a href="{{ c.url | default: '#' }}" data-qv="{{ handle }}">
+            <span class="sk-br__who">
+              <span class="sk-br__name">{{ c.name | escape }}</span>
+              {%- if c.rating != blank -%}
+                {%- assign r = c.rating | plus: 0 -%}
+                <span class="sk-br__stars" role="img" aria-label="Rated {{ r }} out of 5">
+                  {%- for i in (1..5) -%}
+                    {%- assign d = r | minus: forloop.index0 -%}
+                    {%- if d >= 1 -%}{%- assign pct = 100 -%}{%- elsif d >= 0.5 -%}{%- assign pct = 50 -%}{%- else -%}{%- assign pct = 0 -%}{%- endif -%}
+                    <span class="sk-br__star"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#sk-br-star-o"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" style="clip-path: inset(0 {{ 100 | minus: pct }}% 0 0)"><use href="#sk-br-star-f"/></svg></span>
+                  {%- endfor -%}
+                </span>
+              {%- endif -%}
+            </span>
             <span class="sk-br__meta">{{ c.product | escape }}</span>
           </a>
         </li>
@@ -24,8 +41,12 @@
   .sk-br { background: var(--br-bg, #000); color: var(--br-fg, #fff); padding: var(--sk-pt, 28px) 0 var(--sk-pb, 40px); }
   .sk-br__title { color: var(--br-fg, #fff); font-size: 22px; font-weight: 500; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.14); }
   .sk-br__list { display: flex; flex-wrap: wrap; gap: 14px 34px; padding: 30px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
-  .sk-br__list a { display: inline-flex; align-items: flex-end; gap: 10px; transition: opacity .3s; }
+  .sk-br__list a { display: inline-flex; align-items: flex-end; cursor: pointer; gap: 10px; transition: opacity .3s; }
   .sk-br__list:hover a { opacity: .45; } .sk-br__list a:hover { opacity: 1; }
+  .sk-br__who { display: grid; gap: 8px; }
+  .sk-br__stars { display: inline-flex; gap: 3px; }
+  .sk-br__star { position: relative; display: block; width: 16px; height: 16px; }
+  .sk-br__star svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .sk-br__name { font-family: var(--sk-font-head); font-size: clamp(28px, 3.8vw, 52px); font-weight: 600; line-height: 1; }
   .sk-br__meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; width: 150px; font-size: 11px; line-height: 1.25; margin-bottom: 4px; }
 {% endstylesheet %}
