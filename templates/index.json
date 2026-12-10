@@ -34,15 +34,15 @@
           "type": "collection",
           "settings": {
             "collection": "anime-collection",
-            "title": "",
+            "title": "Amine Wear",
             "new_row": true
           }
         },
         "m2": {
           "type": "collection",
           "settings": {
-            "collection": "men-t-shirts",
-            "title": "",
+            "collection": "marvel-doomsday-collection",
+            "title": "Special Launch",
             "new_row": false
           }
         },
@@ -50,15 +50,16 @@
           "type": "collection",
           "settings": {
             "collection": "peek-a-boo-collection",
-            "title": "",
+            "title": "Casual Wear",
             "new_row": false
           }
         },
         "m7": {
           "type": "collection",
           "settings": {
-            "collection": "anime-collection",
-            "title": "",
+            "collection": "men-t-shirts",
+            "image": "shopify://shop_images/cat1_5.jpg",
+            "title": "Casual Wear",
             "new_row": true
           }
         },
@@ -66,7 +67,8 @@
           "type": "collection",
           "settings": {
             "collection": "women-t-shirts",
-            "title": "",
+            "image": "shopify://shop_images/Casual_Wear.jpg",
+            "title": "Easy Wear",
             "new_row": false
           }
         },
@@ -82,8 +84,9 @@
         "m9": {
           "type": "collection",
           "settings": {
-            "collection": "anime-collection",
-            "title": "",
+            "collection": "winter-collection",
+            "image": "shopify://shop_images/showcase1.jpg",
+            "title": "Winter Wear",
             "new_row": false
           }
         }
