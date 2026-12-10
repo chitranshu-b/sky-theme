@@ -42,7 +42,7 @@
   .sk-br__title { color: var(--br-fg, #fff); font-size: 22px; font-weight: 500; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.14); }
   .sk-br__list { display: flex; flex-wrap: wrap; gap: 14px 34px; padding: 30px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
   .sk-br__list a { display: inline-flex; align-items: flex-end; cursor: pointer; gap: 10px; transition: opacity .3s; }
-  .sk-br__list:hover a { opacity: .45; } .sk-br__list a:hover { opacity: 1; }
+  @media (hover: hover) { .sk-br__list:has(a:hover) a { opacity: .45; } .sk-br__list:has(a:hover) a:hover { opacity: 1; } }
   .sk-br__list li.has-stars { padding-bottom: 24px; }
   .sk-br__who { position: relative; display: block; }
   .sk-br__stars { position: absolute; left: 0; top: 100%; margin-top: 8px; display: inline-flex; gap: 3px; }
