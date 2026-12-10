@@ -2,7 +2,7 @@
 <section class="sk-mos sk-section" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px;">
   <div class="sk-container">
     <header class="sk-mos__head">
-      <h2 class="sk-h2" data-sk-words>{{ s.heading }}</h2>
+      <h2 class="sk-h2" data-sk-flash>{{ s.heading }}</h2>
       {%- if s.link_label != blank -%}<a href="{{ s.link_url | default: routes.collections_url }}" class="sk-link">{{ s.link_label }}</a>{%- endif -%}
     </header>
 

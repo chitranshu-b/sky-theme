@@ -59,17 +59,18 @@
     heads.forEach(function (el) {
       if (el.dataset.skFlashReady) return;
       el.dataset.skFlashReady = '1';
-      var frag = document.createDocumentFragment();
-      el.childNodes.forEach(function (n) {
-        if (n.nodeName === 'BR') { frag.appendChild(document.createElement('br')); return; }
-        (n.textContent || '').trim().split(/\s+/).forEach(function (w) {
-          if (!w) return;
-          var s = document.createElement('span'); s.className = 'sk-fw'; s.textContent = w;
-          if (frag.lastChild && frag.lastChild.nodeName !== 'BR') frag.appendChild(document.createTextNode(' '));
-          frag.appendChild(s);
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (tn) {
+        if (!tn.nodeValue.trim()) return;
+        var frag = document.createDocumentFragment();
+        tn.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (part.trim()) { var s = document.createElement('span'); s.className = 'sk-fw'; s.textContent = part; frag.appendChild(s); }
+          else frag.appendChild(document.createTextNode(part));
         });
+        tn.parentNode.replaceChild(frag, tn);
       });
-      el.textContent = ''; el.appendChild(frag);
       var words = el.querySelectorAll('.sk-fw');
       function run() {
         words.forEach(function (w, i) {
