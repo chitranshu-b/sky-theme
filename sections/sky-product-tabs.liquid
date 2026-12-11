@@ -44,6 +44,22 @@
   .sk-pt__grid li.is-in { opacity: 1; transform: none; }
   .sk-pt .sk-card { border-right: 0; }
   .sk-pt .sk-card__info { padding-inline: 20px; }
+  /* ---- tablet + phone like Sky: title on top, pill tabs below, tighter grid ---- */
+  @media (max-width: 1024px) {
+    .sk-pt__head { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 20px; padding-inline: 25px; }
+    .sk-pt__tabs { max-width: 100%; }
+  }
+  @media (max-width: 767px) {
+    .sk-pt { padding-top: 20px !important; }
+    .sk-pt__head { padding-inline: 15px; width: 100%; }
+    .sk-pt__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -15px; padding-inline: 15px; width: calc(100% + 30px); max-width: none; }
+    .sk-pt__tabs::-webkit-scrollbar { display: none; }
+    .sk-pt__tab { flex: 0 0 auto; min-width: 100px; padding: 8px 10px; font-size: 12px; line-height: 18px; }
+    .sk-pt__grid { grid-template-columns: repeat(3, 1fr); }
+    .sk-pt .sk-card__info { padding: 10px; }
+    .sk-pt .sk-card__title { font-size: 12px; line-height: 1.35; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .sk-pt .sk-card__price { font-size: 12px; line-height: 1.35; margin-top: 3px; }
+  }
   .sk-pt__more { display: flex; justify-content: center; margin-top: 28px; }
   @media (prefers-reduced-motion: reduce) { .sk-pt__grid li { opacity: 1; transform: none; transition: none; } }
 {% endstylesheet %}
