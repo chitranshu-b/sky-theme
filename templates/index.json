@@ -181,7 +181,8 @@
             "title": "Daily Wear",
             "link": "shopify://collections/peek-a-boo-collection",
             "image": "shopify://shop_images/box-bee-men-02.png",
-            "text": "Classic stripes and polished knits made for everyday comfort and easy layering."
+            "text": "Classic stripes and polished knits made for everyday comfort and easy layering.",
+            "icon_type": "polo"
           }
         },
         "s3": {
@@ -191,7 +192,8 @@
             "title": "Anime Fan Club",
             "link": "shopify://collections/anime-collection",
             "image": "shopify://shop_images/5_9659f476-9bea-4d31-aa6c-2aa0eadd3888.jpg",
-            "text": "Easy silhouettes with soft fabrics for all-day wear."
+            "text": "Easy silhouettes with soft fabrics for all-day wear.",
+            "icon_type": "dress"
           }
         },
         "s1": {
@@ -201,7 +203,8 @@
             "title": "Creator's Choice",
             "link": "shopify://collections/hikabae-creators-choice-collection",
             "image": "shopify://shop_images/3_fddda82f-8dde-41ef-b033-d4f9dcd967c1.png",
-            "text": "Stylish jackets crafted for warmth, comfort, and everyday confidence."
+            "text": "Stylish jackets crafted for warmth, comfort, and everyday confidence.",
+            "icon_type": "jacket"
           }
         }
       },
