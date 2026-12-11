@@ -14,11 +14,11 @@
       "settings": {
         "pt": 0,
         "pb": 0,
-        "image": "shopify://shop_images/Hero_Banner.jpg",
+        "image": "shopify://shop_images/Hero_Banner_HD.jpg",
         "height": 100,
         "overlay": 40,
         "text_color": "#ffffff",
-        "marquee_text": "Spring Sale",
+        "marquee_text": "Hikabae",
         "marquee_size": 180,
         "marquee_pxs": 85,
         "heading": "The New Season Starts Here",
