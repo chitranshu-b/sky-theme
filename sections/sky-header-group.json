@@ -50,6 +50,8 @@
       "settings": {
         "logo": "shopify://shop_images/HikabaeLogoMemojiWhite_15c5c4c4-e5d6-4a39-b40a-e4da485c4f66.png",
         "logo_width": 190,
+        "logo_mobile": "shopify://shop_images/HikabaeLogoMemojiBlack.png",
+        "logo_width_mobile": 90,
         "drawer_logo": "shopify://shop_images/HikabaeLogoMemojiBlack.png",
         "menu": "main-menu",
         "categories_heading": "Popular Categories",
