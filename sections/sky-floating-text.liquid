@@ -1,61 +1,77 @@
 {%- assign s = section.settings -%}
-<sky-float class="sk-ft" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px;">
-  <div class="sk-ft__stage">
-    <div class="sk-container sk-ft__copy">
-      <h2 class="sk-ft__words" data-text>{{ s.heading }}</h2>
-      <p data-sk-reveal>{{ s.text }}</p>
+<sky-float class="sk-ft" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --ft-bg: url('{%- if s.bg_image != blank -%}{{ s.bg_image | image_url: width: 2000 }}{%- else -%}{{ 'sky-floating-bg.svg' | asset_url }}{%- endif -%}');">
+  <div class="sk-container sk-ft__stage">
+    <div class="sk-ft__copy">
+      <h2 class="sk-ft__words" data-sk-flash>{{ s.heading | escape | newline_to_br }}</h2>
+      <div class="sk-ft__text"><p>{{ s.text }}</p></div>
     </div>
     <div class="sk-ft__imgs">
       {%- for block in section.blocks limit: 3 -%}
-        <figure class="sk-ft__img sk-ft__img--{{ forloop.index }}" {{ block.shopify_attributes }}>
+        <a class="sk-ft__img" href="{{ block.settings.link | default: routes.all_products_collection_url }}" data-float-img {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
             <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.image.alt | escape }}" width="900" height="{{ 900 | divided_by: block.settings.image.aspect_ratio | round }}" loading="lazy">
           {%- else -%}{{ 'lifestyle-2' | placeholder_svg_tag: 'sk-ph' }}{%- endif -%}
-        </figure>
+        </a>
       {%- endfor -%}
     </div>
   </div>
 </sky-float>
 
 {% stylesheet %}
-  sky-float { display: block; padding: var(--sk-pt, 80px) 0 var(--sk-pb, 80px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300' fill='none' stroke='%23000' stroke-opacity='.05'%3E%3Cpath d='M-20 80C100 20 160 160 300 100S520 40 640 120M-20 200C120 140 200 280 340 220S540 160 640 240'/%3E%3C/svg%3E") #f7f7f8; overflow: hidden; }
-  .sk-ft__copy { position: relative; z-index: 3; max-width: 860px; text-align: center; display: grid; gap: 18px; justify-items: center; }
-  .sk-ft__words { font-size: 54px; font-weight: 600; }
-  @media (max-width: 1024px) { .sk-ft__words { font-size: 38.6px; } }
-  @media (max-width: 767px) { .sk-ft__words { font-size: 28.3px; } }
-  .sk-ft__words .fw { display: inline; color: rgba(0,0,0,.16); transition: color .35s; }
-  .sk-ft__words .fw.on { color: #000; }
-  .sk-ft__copy p { max-width: 620px; font-size: 14px; }
-  .sk-ft__imgs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: var(--sk-max); margin: 36px auto 0; padding: 0 var(--sk-gutter); }
-  .sk-ft__img { margin: 0; aspect-ratio: 1 / 1.05; overflow: hidden; border-radius: 18px; will-change: transform; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(var(--sc, 1)); }
-  .sk-ft__img img, .sk-ft__img .sk-ph { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 749px) { .sk-ft__imgs { grid-template-columns: 1fr 1fr; margin-top: 20px; } .sk-ft__img--3 { display: none; } }
+  sky-float { display: block; padding: var(--sk-pt, 100px) 0 var(--sk-pb, 100px); background: var(--ft-bg) center / cover no-repeat #f2f2f4; overflow-x: clip; overflow-y: visible; }
+  @media (max-width: 767px) { sky-float { padding-top: calc(var(--sk-pt, 100px) * .4); padding-bottom: calc(var(--sk-pb, 100px) * .4); } }
+  .sk-ft__stage { position: relative; }
+  .sk-ft__copy { position: relative; max-width: 550px; margin: 0 auto; text-align: center; }
+  @media (min-width: 1025px) { .sk-ft__copy { max-width: 800px; } }
+  .sk-ft__words { font-size: 22px; line-height: 1.2; font-weight: 700; color: #000; margin: 0; word-break: break-word; }
+  @media (min-width: 768px) { .sk-ft__words { font-size: 30px; } }
+  @media (min-width: 1025px) { .sk-ft__words { font-size: 42px; } }
+  .sk-ft__text { margin-top: 15px; font-size: 12px; line-height: 1.35; }
+  .sk-ft__text p { margin: 0; }
+  @media (min-width: 768px) { .sk-ft__text { margin-top: 24px; font-size: 16px; line-height: 24px; } }
+  .sk-ft__imgs { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; margin-top: 20px; }
+  @media (min-width: 768px) { .sk-ft__imgs { column-gap: 20px; margin-top: 60px; } }
+  @media (min-width: 1200px) { .sk-ft__imgs { column-gap: 40px; } }
+  .sk-ft__img { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 10px; background: #f2f2f4; will-change: transform; }
+  .sk-ft__img img, .sk-ft__img .sk-ph { width: 100%; height: 100%; object-fit: cover; display: block; }
 {% endstylesheet %}
 
 {% javascript %}
   class SkyFloat extends HTMLElement {
     connectedCallback() {
       if (this.ready) return; this.ready = true;
-      var self = this, h = this.querySelector('[data-text]');
-      var words = h.textContent.trim().split(/\s+/);
-      h.innerHTML = words.map(function (w) { return '<span class="fw">' + w.replace(/[&<>]/g, '') + '</span>'; }).join(' ');
-      var spans = h.querySelectorAll('.fw');
-      var imgs = this.querySelectorAll('.sk-ft__img');
-      var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-      Sky.onScroll(function () {
-        var p = Sky.progress(self, 0.95, 0.4);           /* 0..1 as the section moves through */
-        var wp = Math.min(1, Math.max(0, (p - 0.12) / 0.4));
-        var on = Math.round(wp * spans.length);
-        spans.forEach(function (sp, i) { sp.classList.toggle('on', i < on); });
-        var e = ease(Math.min(1, Math.max(0, (p - 0.1) / 0.55)));
-        var wide = window.innerWidth > 749, vw = self.clientWidth;
-        imgs.forEach(function (im, i) {
-          var k = 1 - e;
-          if (i === 0) { im.style.setProperty('--x', (wide ? -vw * .01 : 0) + 'px'); im.style.setProperty('--y', (-170 * k) + 'px'); im.style.setProperty('--r', (-11 * k) + 'deg'); im.style.setProperty('--sc', (.45 + .55 * e).toFixed(3)); }
-          if (i === 1) { im.style.setProperty('--y', (120 * k) + 'px'); im.style.setProperty('--sc', (.9 + .1 * e).toFixed(3)); im.style.opacity = (.2 + .8 * e).toFixed(3); }
-          if (i === 2) { im.style.setProperty('--y', (-60 * k) + 'px'); im.style.setProperty('--r', (9 * k) + 'deg'); im.style.setProperty('--sc', (.4 + .6 * e).toFixed(3)); }
-        });
-      });
+      var self = this;
+      this.imgs = [].slice.call(this.querySelectorAll('[data-float-img]'));
+      this.cur = 0; this.target = 0; this.raf = null;
+      this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!this.imgs.length || this.reduce) return;
+      this.metrics = function () {
+        var r = self.getBoundingClientRect();
+        self.sw = r.width; self.sh = r.height; self.vh = window.innerHeight;
+        self.start = self.vh * 0.5;
+        var end = self.vh - 150 - self.sh;
+        self.total = Math.max(1, self.start - end);
+      };
+      this.kick = function () { if (!self.raf) self.raf = requestAnimationFrame(self.tick); };
+      this.tick = function () {
+        self.raf = null;
+        var r = self.getBoundingClientRect();
+        if (!(r.top <= self.vh && r.bottom >= 0)) return;
+        self.target = Math.max(0, Math.min(1, (self.start - r.top) / self.total));
+        var d = self.target - self.cur;
+        if (Math.abs(d) < 1e-4) self.cur = self.target; else self.cur += d * 0.22;
+        self.apply(self.cur);
+        if (Math.abs(self.target - self.cur) >= 1e-4) self.raf = requestAnimationFrame(self.tick);
+      };
+      this.metrics(); this.kick();
+      window.addEventListener('scroll', this.kick, { passive: true });
+      window.addEventListener('resize', function () { self.metrics(); self.kick(); }, { passive: true });
+    }
+    apply(p) {
+      var k = 1 - p, n = this.imgs.length;
+      var tf = function (x, y, sEnd, rot) { return 'translate3d(' + (x * k) + 'px, ' + (y * k) + 'px, 0) scale(' + (1 + (sEnd - 1) * k) + ') rotateZ(' + (rot * k) + 'deg)'; };
+      this.imgs[0].style.transform = tf(-(this.sw * 0.02), -(this.sh * 0.4), 0.5, -19.2102);
+      if (n > 2) this.imgs[n - 1].style.transform = tf(this.sw * 0.025, -(this.sh * 0.35), 0.3, 23);
     }
   }
   if (!customElements.get('sky-float')) customElements.define('sky-float', SkyFloat);
@@ -65,13 +81,14 @@
 {
   "name": "Text with floating images",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading (words light up while scrolling)", "default": "Discover fashion designed to empower, inspire, and celebrate your unique sense of style." },
+    { "type": "textarea", "id": "heading", "label": "Heading (new line = line break)", "default": "Discover fashion designed to\nempower, inspire, and celebrate\nyour unique sense of style." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Made for real life, each piece blends everyday comfort with timeless style and thoughtful details, designed pieces that bring comfort and confidence to everyday dressing." },
-    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
-    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (optional, replaces default lines)" },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100 }
   ],
   "blocks": [
-    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] }
+    { "type": "image", "name": "Image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }, { "type": "url", "id": "link", "label": "Link (optional)" }] }
   ],
   "max_blocks": 3,
   "presets": [{ "name": "Text with floating images", "blocks": [{ "type": "image" }, { "type": "image" }, { "type": "image" }] }]

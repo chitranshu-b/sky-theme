@@ -39,6 +39,12 @@
         "id": "accent_color",
         "label": "Accent dot",
         "default": "#e8590c"
+      },
+      {
+        "type": "color",
+        "id": "flash_color",
+        "label": "Heading typing-effect colour",
+        "default": "#ff6500"
       }
     ]
   },

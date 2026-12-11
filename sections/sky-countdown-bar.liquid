@@ -3,7 +3,7 @@
   <div class="sk-cd__inner sk-container">
     <div class="sk-cd__title">
       <span>{{ s.eyebrow }}</span>
-      <h2>{{ s.heading }}</h2>
+      <h2 data-sk-flash>{{ s.heading }}</h2>
     </div>
     <div class="sk-cd__time" role="timer" aria-live="off">
       <span data-d>00</span><i>:</i><span data-h>00</span><i>:</i><span data-m>00</span><i>:</i><span data-s>00</span>
@@ -17,13 +17,13 @@
   sky-countdown { display: block; background: var(--cd-bg, #000); color: var(--cd-fg, #fff); padding: var(--sk-pt, 0px) 0 var(--sk-pb, 0px); }
   .sk-cd__inner { display: grid; grid-template-columns: 1fr 1fr .8fr auto; align-items: center; column-gap: 40px; padding-top: 30px; padding-bottom: 30px; }
   .sk-cd__title > * + * { margin-top: 8px; }
-  .sk-cd__title span { display: block; font-family: var(--sk-font-head); font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -.4px; }
+  .sk-cd__title > span { display: block; font-family: var(--sk-font-head); font-size: 14px; line-height: 21px; font-weight: 600; letter-spacing: -.4px; }
   .sk-cd__title h2 { color: var(--cd-fg, #fff); font-family: var(--sk-font-head); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -.4px; margin: 8px 0 0; }
   .sk-cd__time { display: flex; align-items: center; justify-content: center; gap: 4px; font-family: var(--sk-font-head); font-size: 42px; line-height: 50.4px; font-weight: 600; letter-spacing: -.4px; font-variant-numeric: tabular-nums; }
   .sk-cd__time span { min-width: 70px; text-align: center; white-space: nowrap; }
   .sk-cd__time i { font-style: normal; line-height: 63px; letter-spacing: .1px; }
   .sk-cd__text { font-size: 14px; line-height: 21px; margin: 0; }
-  .sk-cd__btn { display: inline-flex; align-items: center; justify-content: center; justify-self: end; height: 44px; min-height: 44px; padding: 4px 20px; border-radius: 40px; background: #fff; color: #000; font-size: 14px; line-height: 14px; }
+  .sk-cd__btn { display: inline-flex; align-items: center; justify-content: center; justify-self: end; height: 44px; min-height: 44px; padding: 4px 20px; border-radius: 40px; background: #fff; color: #000; font-size: 14px; line-height: 14px; text-transform: capitalize; }
   @media (max-width: 1100px) { .sk-cd__inner { column-gap: 24px; } .sk-cd__time { font-size: 34px; } .sk-cd__time span { min-width: 56px; } }
   @media (max-width: 767px) { sky-countdown { display: none; } }
 {% endstylesheet %}

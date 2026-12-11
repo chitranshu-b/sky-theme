@@ -20,7 +20,7 @@
 
   <div class="sk-hero__content sk-container">
     <div class="sk-hero__left">
-      <h2 class="sk-hero__title" data-sk-words>{{ s.heading | newline_to_br }}</h2>
+      <h2 class="sk-hero__title" data-sk-flash>{{ s.heading | newline_to_br }}</h2>
       {%- if s.button_label != blank -%}
         <a href="{{ s.button_link | default: routes.all_products_collection_url }}" class="sk-btn">
           <span>{{ s.button_label }}</span>

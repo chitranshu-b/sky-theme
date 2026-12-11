@@ -2,13 +2,13 @@
 <section class="sk-mos sk-section" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px;">
   <div class="sk-container">
     <header class="sk-mos__head">
-      <h2 class="sk-h2" data-sk-words>{{ s.heading }}</h2>
+      <h2 class="sk-h2" data-sk-flash>{{ s.heading }}</h2>
       {%- if s.link_label != blank -%}<a href="{{ s.link_url | default: routes.collections_url }}" class="sk-link">{{ s.link_label }}</a>{%- endif -%}
     </header>
 
     {%- assign row_open = '<div class="sk-mos__row"><div class="sk-mos__items">' -%}
     {%- assign row_close = '</div></div>' -%}
-    <div class="sk-mos__rows" style="--sk-ts: {{ s.text_size }}px;">
+    <div class="sk-mos__rows" style="--sk-ts: {{ s.text_size }}px; --sk-ch: {{ s.card_height }}px;">
       {%- for block in section.blocks -%}
         {%- if forloop.first or block.settings.new_row -%}
           {%- unless forloop.first -%}{{- row_close -}}{%- endunless -%}
@@ -24,7 +24,7 @@
               {%- else -%}
                 {{ 'collection-1' | placeholder_svg_tag: 'sk-ph' }}
               {%- endif -%}
-              <span class="sk-mos__label">{{ block.settings.title | default: col.title }}</span>
+              {%- if block.settings.title != blank -%}<span class="sk-mos__label">{{ block.settings.title | escape }}</span>{%- endif -%}
             </a>
           {%- when 'video_text' -%}
             <div class="sk-mos__vt" style="clip-path: url(#cp-{{ block.id }});" data-sk-reveal {{ block.shopify_attributes }}>
@@ -52,11 +52,16 @@
   .sk-mos__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
   .sk-mos__row + .sk-mos__row { margin-top: 13px; }
   .sk-mos__items { display: flex; align-items: center; column-gap: 12px; }
-  .sk-mos__tile { position: relative; display: block; flex: 1 1 0%; min-width: 100px; height: calc(var(--sk-ts, 200px) * .8); min-height: 150px; overflow: hidden; border-radius: 12px; background: #ddd; transition-property: opacity, transform; }
-  .sk-mos__tile img, .sk-mos__tile video, .sk-mos__tile .sk-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-  a.sk-mos__tile:hover img { transform: scale(1.07); }
-  .sk-mos__label { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 13px; font-weight: 500; opacity: 0; transform: translateY(8px); transition: .35s; }
-  a.sk-mos__tile:hover .sk-mos__label { opacity: 1; transform: none; }
+  .sk-mos__tile { position: relative; display: block; flex: 1 1 0%; min-width: 100px; height: var(--sk-ch, 160px); overflow: hidden; border-radius: 12px; background: #ddd; transition-property: opacity, transform; }
+  .sk-mos__tile img, .sk-mos__tile video, .sk-mos__tile .sk-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; }
+  .sk-mos__label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-family: var(--sk-font-head); font-size: 20px; font-weight: 600; letter-spacing: -.4px; color: #fff; pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .sk-mos__tile img { transition: filter .35s cubic-bezier(.16, 1, .3, 1), transform .5s cubic-bezier(.3, 1, .3, 1); filter: blur(0); }
+    a.sk-mos__tile:hover img { filter: blur(2px); transform: scale(1.1); }
+    .sk-mos__label { opacity: 0; visibility: hidden; transform: scale(2); transition: .5s cubic-bezier(.3, 1, .3, 1); }
+    a.sk-mos__tile:hover .sk-mos__label { opacity: 1; visibility: visible; transform: scale(1); }
+  }
+  @media (hover: none), (pointer: coarse) { .sk-mos__label { display: none; } }
   /* the word sets the width; the video is clipped to the letters, so the page background shows around them */
   .sk-mos__vt { position: relative; flex: 0 1 auto; }
   .sk-mos__vt video, .sk-mos__vt img, .sk-vt-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -68,9 +73,8 @@
     .sk-mos__row { overflow: auto hidden; margin-inline-end: -16px; scrollbar-width: none; }
     .sk-mos__row::-webkit-scrollbar { display: none; }
     .sk-mos__items { width: 1200px; padding-inline-end: 16px; }
-    .sk-mos__tile { min-height: 90px; }
-    .sk-mos__word, .sk-mos__cpt { font-size: calc(var(--sk-ts, 200px) * .5); }
-    .sk-mos__tile { height: calc(var(--sk-ts, 200px) * .5); }
+        .sk-mos__word, .sk-mos__cpt { font-size: calc(var(--sk-ts, 200px) * .5); }
+    .sk-mos__tile { height: calc(var(--sk-ch, 160px) * .625); }
   }
 {% endstylesheet %}
 
@@ -98,12 +102,23 @@
     {
       "type": "range",
       "id": "text_size",
-      "label": "Row height / word size",
+      "label": "Word size (Drop)",
       "min": 100,
       "max": 300,
       "step": 10,
       "unit": "px",
       "default": 200
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card height (all cards)",
+      "info": "Images auto-fill and crop to fit the height",
+      "min": 100,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 160
     },
     {
       "type": "range",
@@ -144,7 +159,7 @@
         {
           "type": "text",
           "id": "title",
-          "label": "Label (optional)"
+          "label": "Hover text (shown on hover)"
         },
         {
           "type": "checkbox",
