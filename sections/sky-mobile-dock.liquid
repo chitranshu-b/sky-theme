@@ -35,8 +35,8 @@
       if (!dock) return;
       var y = window.scrollY, dy = y - last;
       if (y < 120) dock.classList.add('is-away');          /* top of the page: header is in view */
-      else if (dy < -4) dock.classList.remove('is-away');  /* scrolling up: show */
-      else if (dy > 4) dock.classList.add('is-away');      /* scrolling down: hide */
+      else if (dy > 4) dock.classList.remove('is-away');   /* moving down the page: show */
+      else if (dy < -4) dock.classList.add('is-away');     /* moving up the page: hide */
       if (Math.abs(dy) > 4) last = y;
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
