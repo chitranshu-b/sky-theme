@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Quicksand:wght@500;600;700&family=Protest+Riot&display=swap" rel="stylesheet">
 
     <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
     {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
@@ -23,6 +23,7 @@
         --sk-heading: {{ settings.heading_color }};
         --sk-card: {{ settings.card_color }};
         --sk-accent: {{ settings.accent_color }};
+        --sk-flash: {{ settings.flash_color | default: '#ff6500' }};
         --sk-radius: {{ settings.radius }}px;
         --sk-max: {{ settings.page_width }}px;
       }
@@ -48,7 +49,7 @@
     {% render 'sky-quick-view' %}
     {% section 'sky-cart-drawer' %}
     <sky-cart-success class="sk-cs" data-hide-delay="5" aria-live="polite" data-cart-url="{{ routes.cart_url }}"><div data-cs-slot></div></sky-cart-success>
-    <script>window.SkyShop = { moneyFormat: {{ shop.money_format | json }}, cartUrl: {{ routes.cart_url | json }} };</script>
+    <script>window.SkyShop = { moneyFormat: '₹{% raw %}{{amount}}{% endraw %}', cartUrl: {{ routes.cart_url | json }} };</script>
     <script src="{{ 'sky-quickview.js' | asset_url }}" defer></script>
     <script src="{{ 'sky-cartbar.js' | asset_url }}" defer></script>
 

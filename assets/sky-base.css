@@ -62,7 +62,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 [data-sk-reveal].is-in { opacity: 1; transform: none; }
 .sk-words .w { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * 60ms); }
 .sk-words.is-in .w { opacity: 1; transform: none; }
+/* heading typing effect (Sky-style): words appear one by one in a flash colour, then settle to the real colour */
+.sk-fw { opacity: 0; }
+.sk-fw.is-on { opacity: 1; }
+.sk-fw.is-flash { color: var(--sk-flash, #ff6500); }
 @media (prefers-reduced-motion: reduce) {
+  .sk-fw { opacity: 1; }
   [data-sk-reveal], .sk-words .w { opacity: 1; transform: none; transition: none; }
 }
 

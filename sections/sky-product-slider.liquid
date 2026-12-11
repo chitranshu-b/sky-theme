@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 <section class="sk-ps sk-section" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --n-xl: {{ s.per_view }}; --n-lg: {{ s.per_view | minus: 1 }};">
   <div class="sk-container sk-ps__head">
-    <h2 class="sk-h2" data-sk-words>{{ s.heading }}</h2>
+    <h2 class="sk-h2" data-sk-flash>{{ s.heading }}</h2>
     <div class="sk-ps__side" data-sk-reveal>
       {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
       {%- if s.link_label != blank -%}<a href="{{ s.collection.url | default: routes.all_products_collection_url }}" class="sk-link">{{ s.link_label }}</a>{%- endif -%}

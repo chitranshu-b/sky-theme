@@ -8,7 +8,7 @@
       {%- assign b = block.settings -%}
       <div class="sk-cp__panel" style="--cp-bg: {{ b.bg }}; --cp-fg: {{ b.fg }};" {{ block.shopify_attributes }}>
         <span class="sk-cp__eyebrow">{{ b.eyebrow }}</span>
-        <span class="sk-cp__title">{{ b.title }}</span>
+        <span class="sk-cp__title" data-sk-flash>{{ b.title }}</span>
 
         <span class="sk-cp__chips" aria-hidden="true">
           {%- assign feats = b.features | newline_to_br | split: '<br />' -%}

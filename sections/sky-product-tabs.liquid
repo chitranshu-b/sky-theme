@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 <sky-tabs class="sk-pt sk-section" style="--sk-pt: {{ s.pt }}px; --sk-pb: {{ s.pb }}px; --cols: {{ s.columns }};">
   <div class="sk-container sk-pt__head">
-    <h2 class="sk-h2" data-sk-words>{{ s.heading }}</h2>
+    <h2 class="sk-h2" data-sk-flash>{{ s.heading }}</h2>
     <div class="sk-pt__tabs" role="tablist">
       {%- for block in section.blocks -%}
         <button type="button" role="tab" class="sk-pt__tab{% if forloop.first %} is-active{% endif %}" data-tab="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.label | default: block.settings.collection.title }}</button>

@@ -14,11 +14,11 @@
       "settings": {
         "pt": 0,
         "pb": 0,
-        "image": "shopify://shop_images/Hero_Banner.jpg",
+        "image": "shopify://shop_images/Hero_Banner_HD.jpg",
         "height": 100,
         "overlay": 40,
         "text_color": "#ffffff",
-        "marquee_text": "Spring Sale",
+        "marquee_text": "Hikabae",
         "marquee_size": 180,
         "marquee_pxs": 85,
         "heading": "The New Season Starts Here",
@@ -34,15 +34,15 @@
           "type": "collection",
           "settings": {
             "collection": "anime-collection",
-            "title": "",
+            "title": "Amine Wear",
             "new_row": true
           }
         },
         "m2": {
           "type": "collection",
           "settings": {
-            "collection": "men-t-shirts",
-            "title": "",
+            "collection": "marvel-doomsday-collection",
+            "title": "Special Launch",
             "new_row": false
           }
         },
@@ -50,39 +50,16 @@
           "type": "collection",
           "settings": {
             "collection": "peek-a-boo-collection",
-            "title": "",
-            "new_row": false
-          }
-        },
-        "m4": {
-          "type": "collection",
-          "settings": {
-            "collection": "women-t-shirts",
-            "title": "",
-            "new_row": false
-          }
-        },
-        "m5": {
-          "type": "collection",
-          "settings": {
-            "collection": "marvel-doomsday-collection",
-            "title": "",
-            "new_row": false
-          }
-        },
-        "m6": {
-          "type": "collection",
-          "settings": {
-            "collection": "peek-a-boo-collection",
-            "title": "",
+            "title": "Casual Wear",
             "new_row": false
           }
         },
         "m7": {
           "type": "collection",
           "settings": {
-            "collection": "anime-collection",
-            "title": "",
+            "collection": "men-t-shirts",
+            "image": "shopify://shop_images/cat1_5.jpg",
+            "title": "Casual Wear",
             "new_row": true
           }
         },
@@ -90,7 +67,8 @@
           "type": "collection",
           "settings": {
             "collection": "women-t-shirts",
-            "title": "",
+            "image": "shopify://shop_images/Casual_Wear.jpg",
+            "title": "Easy Wear",
             "new_row": false
           }
         },
@@ -106,8 +84,9 @@
         "m9": {
           "type": "collection",
           "settings": {
-            "collection": "anime-collection",
-            "title": "",
+            "collection": "winter-collection",
+            "image": "shopify://shop_images/showcase1.jpg",
+            "title": "Winter Wear",
             "new_row": false
           }
         }
@@ -116,9 +95,6 @@
         "m1",
         "m2",
         "m3",
-        "m4",
-        "m5",
-        "m6",
         "m7",
         "m10",
         "m8",
@@ -128,7 +104,8 @@
         "heading": "Discover Signature Collections",
         "link_label": "Explore All Collections",
         "link_url": "shopify://collections/all-products",
-        "text_size": 200,
+        "text_size": 250,
+        "card_height": 150,
         "pt": 48,
         "pb": 0
       }
@@ -217,7 +194,7 @@
             "collection": "",
             "title": "Creator's Choice",
             "link": "shopify://collections/hikabae-creators-choice-collection",
-            "image": "shopify://shop_images/a3.png",
+            "image": "shopify://shop_images/3_fddda82f-8dde-41ef-b033-d4f9dcd967c1.png",
             "text": "Stylish jackets crafted for warmth, comfort, and everyday confidence."
           }
         }
@@ -285,16 +262,22 @@
           "type": "hotspot",
           "settings": {
             "product": "fall-skeleton-men-offwhite",
-            "x": 50,
-            "y": 55
+            "title": "Office Wear",
+            "x": 51,
+            "y": 57,
+            "x_m": 52,
+            "y_m": 45
           }
         },
         "h2": {
           "type": "hotspot",
           "settings": {
             "product": "fall-skeleton-men-lavender",
-            "x": 72,
-            "y": 58
+            "title": "Casual",
+            "x": 70,
+            "y": 61,
+            "x_m": 70,
+            "y_m": 60
           }
         }
       },
@@ -303,13 +286,14 @@
         "h2"
       ],
       "settings": {
-        "pt": 40,
-        "pb": 40,
+        "pt": 0,
+        "pb": 0,
         "image": "shopify://shop_images/fall-skeleton-men-offwhite-05.png",
-        "height": 90,
-        "overlay": 40,
-        "text_color": "#ffffff",
-        "heading": "Enduring Stylish Sophistication",
+        "height": 810,
+        "height_m": 660,
+        "pin_color": "#ffffff",
+        "autoplay": 5,
+        "heading": "Enduring Stylish\nSophistication",
         "text": "Enduring Stylish Sophistication blends timeless elegance with lasting style.",
         "look_name": "Office Wear"
       }
@@ -319,11 +303,16 @@
       "custom_css": [],
       "settings": {
         "product": "marvel-doctor-doom-the-broken-world",
-        "discount_heading": "Where's the discount?",
-        "discount_text": "Buy 2, get $20 off by using this code",
-        "discount_code": "SAVE20",
-        "pt": 48,
-        "pb": 48
+        "note": "The model is 173 cm tall and is wearing size S",
+        "discount_heading": "Where's The Discount?",
+        "discount_text": "Flat 10% OFF on your first purchase.",
+        "discount_code": "WELCOME10",
+        "pickup_enabled": true,
+        "tab1_title": "Product Description",
+        "tab2_title": "Clothing Care Instructions",
+        "tab2_text": "<ul><li><strong>Machine Wash Cold:</strong> Wash with similar colors on a gentle cycle.</li><li><strong>Do Not Bleach:</strong> Avoid bleach and harsh chemicals to protect fabric quality.</li><li><strong>Tumble Dry Low:</strong> Use a low-heat setting or air dry when possible.</li><li><strong>Iron Low:</strong> Iron inside out using low to medium heat.</li><li><strong>Do Not Dry Clean:</strong> Avoid dry cleaning unless specifically recommended.</li><li><strong>Store Properly:</strong> Fold or hang garments in a cool, dry place away from direct sunlight.</li></ul>",
+        "pt": 0,
+        "pb": 0
       }
     },
     "lookbook": {
@@ -332,25 +321,29 @@
         "l1": {
           "type": "look",
           "settings": {
-            "product": ""
+            "image": "shopify://shop_images/LC-5.png",
+            "product": "marvel-doctor-doom-hell-answers-to-me-oversized-women-hoodie"
           }
         },
         "l2": {
           "type": "look",
           "settings": {
-            "product": ""
+            "image": "shopify://shop_images/LC-5.png",
+            "product": "marvel-doctor-doom-hell-answers-to-me-men-hoodie"
           }
         },
         "l3": {
           "type": "look",
           "settings": {
-            "product": ""
+            "image": "shopify://shop_images/LC-5.png",
+            "product": "marvel-doctor-doom-loki-laufeyson-oversized-women-hoodie"
           }
         },
         "l4": {
           "type": "look",
           "settings": {
-            "product": ""
+            "image": "shopify://shop_images/LC-5.png",
+            "product": "marvel-doctor-doom-loki-laufeyson-oversized-hoodie"
           }
         }
       },
@@ -361,11 +354,14 @@
         "l4"
       ],
       "settings": {
-        "pt": 40,
-        "pb": 40,
         "heading": "Spring Summer 2026",
-        "text": "Every piece of clothing is made to bring effortless style to everyday moments. From relaxed essentials to standout layers, our collections are designed for modern living.",
-        "bg": "#dfe5ea"
+        "text": "Every piece of clothing is made to bring effortless style to everyday\nmoments. From relaxed essentials to standout layers, our collections\nare designed for modern living.",
+        "collection": "",
+        "limit": 10,
+        "bg": "#e2e9ed",
+        "bg_aside": "#c6cdd2",
+        "pt": 0,
+        "pb": 0
       }
     },
     "countdown": {
@@ -375,11 +371,11 @@
         "pb": 0,
         "eyebrow": "Dress Up Your Moments",
         "heading": "Hurry, Your Style Won't Wait",
-        "end_date": "2026-12-31 23:59",
+        "end_date": "2026-12-18 10:30",
         "ended_text": "Offer ended",
-        "text": "All orders $25+ ship free within 1 business day via USPS Priority Mail",
+        "text": "All orders ship free within 2 business days\nvia DELHIVERY Priority Mail",
         "button_label": "Shop Now",
-        "button_link": "",
+        "button_link": "shopify://collections",
         "bg": "#000000",
         "fg": "#ffffff"
       }
@@ -389,15 +385,24 @@
       "blocks": {
         "i1": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/3_fddda82f-8dde-41ef-b033-d4f9dcd967c1.png",
+            "link": ""
+          }
         },
         "i2": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/1_fc2437b1-6e53-4f01-b855-ecb258cf2771.png",
+            "link": ""
+          }
         },
         "i3": {
           "type": "image",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/7_ae090e9c-140c-4135-8e53-82b5fd3d859a.jpg",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -406,138 +411,47 @@
         "i3"
       ],
       "settings": {
-        "heading": "Discover fashion designed to empower, inspire, and celebrate your unique sense of style.",
+        "heading": "Discover fashion designed to\nempower, inspire, and celebrate\nyour unique sense of style.",
         "text": "Made for real life, each piece blends everyday comfort with timeless style and thoughtful details, designed pieces that bring comfort and confidence to everyday dressing.",
-        "pt": 80,
-        "pb": 80
+        "pt": 100,
+        "pb": 100
       }
     },
     "instagram": {
       "type": "sky-instagram-stack",
-      "blocks": {
-        "g1": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g2": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g3": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g4": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g5": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        },
-        "g6": {
-          "type": "post",
-          "settings": {
-            "link": "",
-            "product_1": "",
-            "product_2": "",
-            "product_3": ""
-          }
-        }
-      },
-      "block_order": [
-        "g1",
-        "g2",
-        "g3",
-        "g4",
-        "g5",
-        "g6"
-      ],
       "settings": {
         "heading": "Discover More on Instagram",
-        "text": "Discover trending outfits and stylish picks loved by our fashion community.",
+        "text": "Discover trending outfits and stylish picks loved by our\nfashion community.",
+        "pt": 80,
+        "pb": 60,
+        "pt_m": 40,
+        "pb_m": 0,
         "speed": 3,
         "gap": 20,
         "pause_on_hover": true,
         "bg": "#000000",
-        "fg": "#ffffff"
+        "fg": "#ffffff",
+        "count": 6,
+        "link_1": "",
+        "link_2": "",
+        "link_3": "",
+        "link_4": "",
+        "link_5": "",
+        "link_6": "",
+        "link_7": "",
+        "link_8": "",
+        "link_9": "",
+        "link_10": "",
+        "link_11": "",
+        "link_12": ""
       }
     },
     "brands": {
       "type": "sky-brand-list",
-      "blocks": {
-        "b1": {
-          "type": "brand",
-          "settings": {
-            "name": "Solène",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        },
-        "b2": {
-          "type": "brand",
-          "settings": {
-            "name": "Urbanmuse",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        },
-        "b3": {
-          "type": "brand",
-          "settings": {
-            "name": "Lenora",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        },
-        "b4": {
-          "type": "brand",
-          "settings": {
-            "name": "Elira",
-            "type": "Curated Collection",
-            "count": "15 Products",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ],
       "settings": {
         "pt": 28,
         "pb": 40,
-        "heading": "Shop By Brand",
+        "heading": "Our Happy Customers",
         "bg": "#000000",
         "fg": "#ffffff"
       }
