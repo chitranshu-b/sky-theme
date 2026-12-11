@@ -136,6 +136,7 @@
               {%- endif -%}
             {%- endform -%}
           {%- endif -%}
+          <div class="sk-drawer__foot"><a href="{{ routes.account_url }}" class="sk-drawer__acct">Account</a></div>
         </div>
 
         {%- comment -%} level 2 (one panel per menu item that has children) {%- endcomment -%}
@@ -171,7 +172,6 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
-      <div class="sk-drawer__foot"><a href="{{ routes.account_url }}" class="sk-drawer__acct">Account</a></div>
     </div>
 
     {%- if big_cards contains 'sk-bc' -%}
@@ -321,7 +321,7 @@
     .sk-mpromo .sk-bc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.04) 37%); pointer-events: none; }
     .sk-mpromo .sk-bc span { z-index: 1; left: 20px; top: 20px; font-size: 14px; line-height: 18px; text-shadow: none; }
     .sk-loc { margin: 0; padding: 0 20px 30px; }
-    .sk-drawer__foot { display: flex; align-items: center; justify-content: space-between; padding: 20px; }
+    .sk-drawer__foot { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 41px; }
     .sk-drawer__acct { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 4px 20px; border-radius: 40px; background: #000; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .1px; text-transform: uppercase; }
   }
   @media (min-width: 768px) and (max-width: 1024px) { .sk-drawer__panel { width: 550px; } }
