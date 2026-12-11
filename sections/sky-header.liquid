@@ -10,7 +10,10 @@
 
       <a href="{{ routes.root_url }}" class="sk-hd__logo">
         {%- if section.settings.logo != blank -%}
-          <img src="{{ section.settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="{{ section.settings.logo_width }}" height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round }}" style="width: {{ section.settings.logo_width }}px">
+          <img class="sk-hd__logo-d" src="{{ section.settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="{{ section.settings.logo_width }}" height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round }}" style="width: {{ section.settings.logo_width }}px">
+          {%- if section.settings.logo_mobile != blank -%}
+          <img class="sk-hd__logo-m" src="{{ section.settings.logo_mobile | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="{{ section.settings.logo_width_mobile }}" height="{{ section.settings.logo_width_mobile | divided_by: section.settings.logo_mobile.aspect_ratio | round }}">
+          {%- endif -%}
         {%- else -%}
           <span>{{ shop.name }}</span>
         {%- endif -%}
@@ -204,6 +207,7 @@
   .sk-hd__i--h { position: absolute; top: 100%; left: 0; }
   @media (min-width: 1025px) and (hover: hover) { .sk-hd__btn:hover .sk-hd__i { transform: translateY(-100%); } }
   .sk-hd__count { position: absolute; top: -3px; right: -3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #c90c2c; color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
+  .sk-hd__logo-m { display: none; }
   .sk-hd__pill { display: none; }
   @media (max-width: 1024px) {
     :root { --sk-header-h: 75px; }
@@ -211,6 +215,8 @@
     .sk-hd__left, .sk-hd__right { flex: none; }
     .sk-hd__logo { font-size: 30px; flex: none; }
     .sk-hd__logo img { width: var(--hd-logo-m, 90px) !important; max-width: none; height: auto; }
+    .sk-hd__logo-m { display: block; }
+    .sk-hd__logo-m ~ .sk-hd__logo-d, .sk-hd__logo-d:has(+ .sk-hd__logo-m) { display: none; }
     .sk-hd__pill { display: flex; flex: 1; align-items: center; justify-content: space-between; min-width: 0; height: 50px; padding: 0 15px 0 20px; border: 0; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 14px; }
     .sk-hd__pill span { color: rgba(0,0,0,.55); overflow: hidden; white-space: nowrap; }
     .sk-hd__search, .sk-hd__account { display: none; }
@@ -416,6 +422,7 @@
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 120 },
+    { "type": "image_picker", "id": "logo_mobile", "label": "Logo for phone and tablet (dark/black logo)", "info": "Desktop header uses the white logo above; phone and tablet have a light header, so upload a black logo here." },
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width (phone and tablet)", "min": 40, "max": 160, "step": 10, "unit": "px", "default": 90 },
     { "type": "image_picker", "id": "drawer_logo", "label": "Logo inside the menu (optional, otherwise the header logo)" },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
