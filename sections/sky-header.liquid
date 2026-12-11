@@ -38,6 +38,23 @@
   <div class="sk-hd__spacer"></div>
 
   {%- comment -%} menu drawer {%- endcomment -%}
+    {%- capture big_cards -%}
+      {%- assign cats2 = section.blocks | where: 'type', 'category' -%}
+      {%- if cats2.size > 0 -%}
+        {%- for block in cats2 -%}
+          {%- assign col = block.settings.collection -%}
+          {%- assign img = block.settings.image | default: col.featured_image -%}
+          {%- assign nm = block.settings.title | default: col.title -%}
+          {%- assign href = col.url | default: block.settings.link | default: '#' -%}
+          {%- render 'sky-menu-card-big', href: href, img: img, nm: nm -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for col in collections limit: 8 -%}
+          {%- assign img = col.featured_image | default: col.products.first.featured_image -%}
+          {%- render 'sky-menu-card-big', href: col.url, img: img, nm: col.title -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
   <div class="sk-drawer" data-drawer hidden>
     <div class="sk-drawer__scrim" data-menu-close></div>
     <div class="sk-drawer__panel" role="dialog" aria-label="Main menu">
@@ -50,6 +67,7 @@
             <span>{{ shop.name }}</span>
           {%- endif -%}
         </a>
+        <span class="sk-drawer__title">Menu</span>
         <button type="button" class="sk-drawer__close" data-menu-close aria-label="Close menu">
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg>
         </button>
@@ -97,6 +115,8 @@
               <div class="sk-pc__list">{{ small_cards }}</div>
             </div>
           {%- endif -%}
+
+          {%- if big_cards contains 'sk-bc' -%}<div class="sk-mpromo"><div class="sk-mpromo__list">{{ big_cards }}</div></div>{%- endif -%}
 
           {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
             {%- form 'localization', class: 'sk-loc' -%}
@@ -152,23 +172,7 @@
         {%- endfor -%}
       </div>
     </div>
-    {%- capture big_cards -%}
-      {%- assign cats2 = section.blocks | where: 'type', 'category' -%}
-      {%- if cats2.size > 0 -%}
-        {%- for block in cats2 -%}
-          {%- assign col = block.settings.collection -%}
-          {%- assign img = block.settings.image | default: col.featured_image -%}
-          {%- assign nm = block.settings.title | default: col.title -%}
-          {%- assign href = col.url | default: block.settings.link | default: '#' -%}
-          {%- render 'sky-menu-card-big', href: href, img: img, nm: nm -%}
-        {%- endfor -%}
-      {%- else -%}
-        {%- for col in collections limit: 8 -%}
-          {%- assign img = col.featured_image | default: col.products.first.featured_image -%}
-          {%- render 'sky-menu-card-big', href: col.url, img: img, nm: col.title -%}
-        {%- endfor -%}
-      {%- endif -%}
-    {%- endcapture -%}
+
     {%- if big_cards contains 'sk-bc' -%}
       <aside class="sk-drawer__promo" data-lenis-prevent aria-label="Featured collections">{{ big_cards }}</aside>
     {%- endif -%}
@@ -287,6 +291,35 @@
   .sk-drawer.is-open .sk-dm > ul > li:nth-child(1) { transition-delay: .3s; } .sk-drawer.is-open .sk-dm > ul > li:nth-child(2) { transition-delay: .4s; } .sk-drawer.is-open .sk-dm > ul > li:nth-child(3) { transition-delay: .5s; } .sk-drawer.is-open .sk-dm > ul > li:nth-child(4) { transition-delay: .6s; } .sk-drawer.is-open .sk-dm > ul > li:nth-child(5) { transition-delay: .7s; } .sk-drawer.is-open .sk-dm > ul > li:nth-child(6) { transition-delay: .8s; } .sk-drawer.is-open .sk-dm > ul > li:nth-child(n+7) { transition-delay: .9s; }
   .sk-drawer.is-open .sk-pc { transition-delay: .9s; } .sk-drawer.is-open .sk-loc { transition-delay: 1s; }
 
+
+  /* ---- mobile menu: bottom sheet like Sky (phones) ---- */
+  .sk-drawer__title, .sk-mpromo { display: none; }
+  @media (max-width: 767px) {
+    .sk-drawer__panel { background: #e0e0e4; }
+    .sk-drawer__top { position: relative; padding: 10px 20px; min-height: 56px; }
+    .sk-drawer__top::before { content: ""; position: absolute; top: 10px; left: 50%; width: 66px; height: 5px; margin-left: -33px; border-radius: 20px; background: rgba(58,58,58,.4); }
+    .sk-drawer__logo { display: none; }
+    .sk-drawer__title { display: block; font-size: 12px; line-height: 16px; color: #3a3a3a; padding-top: 10px; }
+    .sk-drawer__close { opacity: 0; pointer-events: none; }
+    .sk-drawer__level { padding: 0; }
+    .sk-dm { padding: 0 20px 30px; }
+    .sk-dm__label { display: none; }
+    .sk-dm > ul > li { margin-block: 0; padding-block: 8px; }
+    .sk-dm a, .sk-dm summary { font-size: 26px; }
+    .sk-dm__more { width: 30px; height: 30px; background: #fff; }
+    .sk-dm__more:hover { background: #fff; }
+    .sk-dm__back { display: flex; width: 100%; margin: 0; padding: 20px; border-bottom: .8px solid rgba(0,0,0,.07); }
+    .sk-dm__back svg { box-sizing: content-box; width: 8px; height: 13px; padding: 8.5px 11px; border-radius: 50%; background: #fff; }
+    .sk-pc { display: none; }
+    .sk-mpromo { display: block; margin: 0; padding: 35px 20px 20px; border-top: .8px solid rgba(0,0,0,.07); }
+    .sk-mpromo__list { display: grid; grid-auto-flow: column; grid-auto-columns: 68vw; gap: 15px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+    .sk-mpromo__list::-webkit-scrollbar { display: none; }
+    .sk-mpromo .sk-bc { margin: 0; border-radius: 15px; scroll-snap-align: start; opacity: 1; transform: none; }
+    .sk-mpromo .sk-bc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.04) 37%); pointer-events: none; }
+    .sk-mpromo .sk-bc span { z-index: 1; left: 20px; top: 20px; font-size: 14px; line-height: 18px; text-shadow: none; }
+    .sk-loc { margin: 0; padding: 0 20px 30px; }
+  }
+
   /* link text "roll" hover */
   .sk-roll { display: inline-grid; overflow: hidden; }
   .sk-roll__a, .sk-roll__b { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.7,0,.2,1); }
@@ -346,6 +379,11 @@
       this.querySelectorAll('[data-open-sub]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.openSub); }); });
       this.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show('root'); }); });
       this.querySelectorAll('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(function () { show('root'); }, 450); }); });
+      (function () {
+        var top = drawer.querySelector('.sk-drawer__top'), y0 = null;
+        top.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+        top.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 50) { close(drawer); setTimeout(function () { show('root'); }, 450); } y0 = null; }, { passive: true });
+      })();
       this.querySelectorAll('[data-search-close]').forEach(function (b) { b.addEventListener('click', function () { close(search); }); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var act = self.querySelector('.sk-drawer__level.is-active'); if (!drawer.hidden && act && act.dataset.level !== 'root') { show('root'); return; } if (!drawer.hidden) close(drawer); if (!search.hidden) close(search); } });
     }
