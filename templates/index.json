@@ -75,7 +75,7 @@
         "m8": {
           "type": "video_text",
           "settings": {
-            "text": "Drop",
+            "text": "DROP",
             "video": "shopify://files/videos/Drop Video.mp4",
             "image": "shopify://shop_images/Drop_Image.jpg",
             "new_row": false
