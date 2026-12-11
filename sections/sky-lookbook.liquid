@@ -15,6 +15,7 @@
             {%- if b.image != blank -%}
               <img src="{{ b.image | image_url: width: 900 }}" alt="{{ b.image.alt | default: s.heading | escape }}" width="900" height="{{ 900 | divided_by: b.image.aspect_ratio | round }}" loading="lazy">
             {%- else -%}{{ 'hero-apparel-3' | placeholder_svg_tag: 'sk-ph' }}{%- endif -%}
+            <div class="sk-lb__act"><button type="button" class="sk-lb__shop" data-lb-open>{{ s.shop_label }}</button></div>
           </figure>
         {%- endfor -%}
       </div>
@@ -30,6 +31,15 @@
         {%- endif -%}
       </div>
     </aside>
+  </div>
+  <div class="sk-lb__sheet" data-sheet>
+    <div class="sk-lb__sheet-in">
+      <button type="button" class="sk-lb__sheet-head" data-lb-toggle aria-expanded="false">
+        <span><b>{{ s.sheet_title }}</b><small>{{ s.sheet_text }}</small></span>
+        <svg width="12" height="8" viewBox="0 0 9 6" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 .708L.708 0 4.354 3.647 8 0l.707.708-4.353 4.353L0 .708z" fill="currentColor"/></svg>
+      </button>
+      <div class="sk-lb__sheet-body" data-sheet-body><div class="sk-lb__sheet-grid" data-sheet-grid></div></div>
+    </div>
   </div>
 </sky-lookbook>
 </div>
@@ -76,22 +86,35 @@
     .sk-lb__card:hover .sk-lb__cprice, .sk-lb__card:focus-within .sk-lb__cprice { opacity: 0; }
     .sk-lb__card:hover .sk-lb__choose, .sk-lb__card:focus-within .sk-lb__choose { opacity: 1; visibility: visible; transform: none; }
   }
+  .sk-lb__act, .sk-lb__sheet { display: none; }
   @media (max-width: 1024px) {
-    .sk-lb__pin { position: static; height: auto; display: block; overflow: visible; padding: 40px 0 30px; }
+    .sk-lb__pin { position: static; height: auto; display: block; overflow: visible; padding: 30px 0 0; }
     .sk-lb__left { height: auto; overflow: visible; }
-    .sk-lb__head { position: static; padding: 0 20px 20px; }
-    .sk-lb__title { font-size: 32px; line-height: 38px; }
-    .sk-lb__track { height: auto; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px; scrollbar-width: none; align-items: flex-start; }
+    .sk-lb__head, .sk-lb__right { display: none; }
+    .sk-lb__track { --lb-gap: 0px; height: auto; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0; scrollbar-width: none; align-items: flex-start; }
     .sk-lb__track::-webkit-scrollbar { display: none; }
-    .sk-lb__img { flex: 0 0 62%; order: var(--o); scroll-snap-align: start; }
-    .sk-lb__right { flex: none; width: auto; height: auto; box-shadow: none; overflow: visible; margin-top: 24px; }
-    .sk-lb__right::before, .sk-lb__right::after { display: none; }
-    .sk-lb__prods { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 20px; background: transparent; scrollbar-width: none; }
-    .sk-lb__prods::-webkit-scrollbar { display: none; }
-    .sk-lb__card { flex: 0 0 62%; margin: 0; scroll-snap-align: start; }
-    .sk-lb__qv, .sk-lb__sw { display: none; }
-    .sk-lb__choose { position: static; opacity: 1; visibility: visible; transform: none; }
-    .sk-lb__cbottom { min-height: 0; } .sk-lb__cprice { display: none; }
+    .sk-lb__img { flex: 0 0 100%; order: var(--o); scroll-snap-align: start; scroll-snap-stop: always; }
+    .sk-lb__img img, .sk-lb__img .sk-ph { aspect-ratio: 2 / 3; height: auto; }
+    .sk-lb__act { display: flex; justify-content: center; padding: 20px 0; }
+    .sk-lb__shop { height: 44px; padding: 4px 20px; border: 0; border-radius: 40px; background: #000; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+    .sk-lb__sheet { display: block; position: sticky; bottom: 0; z-index: 9; }
+    .sk-lb__sheet-in { background: rgba(0,0,0,.8); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); border-radius: 30px 30px 0 0; color: #fff; overflow: hidden; }
+    .sk-lb__sheet-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; border: 0; border-bottom: 1px solid rgba(255,255,255,.15); background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+    .sk-lb__sheet-head span { display: flex; flex-direction: column; gap: 8px; }
+    .sk-lb__sheet-head b { font-family: var(--sk-font-head); font-size: 20px; line-height: 24px; font-weight: 600; }
+    .sk-lb__sheet-head small { font-size: 12px; line-height: 16px; opacity: .85; }
+    .sk-lb__sheet-head svg { flex: none; width: 24px; height: 24px; padding: 8px 6px; transition: transform .3s; transform: rotate(180deg); }
+    .sk-lb__sheet.is-open .sk-lb__sheet-head svg { transform: none; }
+    .sk-lb__sheet-body { display: none; max-height: 60vh; overflow-y: auto; padding: 20px; }
+    .sk-lb__sheet.is-open .sk-lb__sheet-body { display: block; }
+    .sk-lb__sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 10px; }
+    .sk-lb__sheet .sk-lb__card { margin: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+    .sk-lb__sheet .sk-lb__cmedia { border-radius: 15px; }
+    .sk-lb__sheet .sk-lb__qv, .sk-lb__sheet .sk-lb__sw, .sk-lb__sheet .sk-lb__choose { display: none; }
+    .sk-lb__sheet .sk-lb__cinfo { padding: 10px 0 0; text-align: center; }
+    .sk-lb__sheet .sk-lb__ctitle { color: #fff; }
+    .sk-lb__sheet .sk-lb__cbottom { min-height: 0; margin-top: 2px; }
+    .sk-lb__sheet .sk-lb__cprice { display: block; color: #fff; font-size: 12px; line-height: 16px; opacity: 1; }
   }
 {% endstylesheet %}
 
@@ -137,6 +160,14 @@
         track.style.transform = 'translate3d(' + tx + 'px,0,0)';
         prods.style.transform = 'translate3d(0,' + (-p * rightOverflow) + 'px,0)';
       }
+      var sheet = this.querySelector('[data-sheet]'), grid = this.querySelector('[data-sheet-grid]');
+      if (sheet && grid) {
+        [].forEach.call(prods.querySelectorAll('.sk-lb__card'), function (c) { grid.appendChild(c.cloneNode(true)); });
+        var tg = sheet.querySelector('[data-lb-toggle]');
+        function setOpen(o) { sheet.classList.toggle('is-open', o); tg.setAttribute('aria-expanded', o); }
+        tg.addEventListener('click', function () { setOpen(!sheet.classList.contains('is-open')); });
+        [].forEach.call(this.querySelectorAll('[data-lb-open]'), function (b) { b.addEventListener('click', function () { setOpen(true); }); });
+      }
       Sky.onScroll(update);
       window.addEventListener('resize', measure);
       window.addEventListener('load', measure);
@@ -156,6 +187,10 @@
     { "type": "header", "content": "Products (right column)" },
     { "type": "collection", "id": "collection", "label": "Collection (blank = products set on each look)" },
     { "type": "range", "id": "limit", "label": "Max products", "min": 2, "max": 20, "step": 1, "default": 10 },
+    { "type": "header", "content": "Tablet & phone" },
+    { "type": "text", "id": "shop_label", "label": "Button under each look", "default": "Shop this look" },
+    { "type": "text", "id": "sheet_title", "label": "Bottom sheet title", "default": "Items in this look" },
+    { "type": "text", "id": "sheet_text", "label": "Bottom sheet text", "default": "Put on your favorite items and get ready to rock" },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg", "label": "Background", "default": "#e2e9ed" },
     { "type": "color", "id": "bg_aside", "label": "Product column background", "default": "#c6cdd2" },
