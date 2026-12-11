@@ -15,7 +15,7 @@
             {%- if b.image != blank -%}
               <img src="{{ b.image | image_url: width: 900 }}" alt="{{ b.image.alt | default: s.heading | escape }}" width="900" height="{{ 900 | divided_by: b.image.aspect_ratio | round }}" loading="lazy">
             {%- else -%}{{ 'hero-apparel-3' | placeholder_svg_tag: 'sk-ph' }}{%- endif -%}
-            <div class="sk-lb__act"><button type="button" class="sk-lb__shop" data-lb-open>{{ s.shop_label }}</button></div>
+            <div class="sk-lb__act"><button type="button" class="sk-lb__shop" data-lb-open>{{ s.shop_label }}<svg class="sk-lb__shop-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.3346 5.83333C13.3346 4.94928 12.9834 4.10143 12.3583 3.47631C11.7332 2.85119 10.8854 2.5 10.0013 2.5C9.11725 2.5 8.2694 2.85119 7.64428 3.47631C7.01916 4.10143 6.66797 4.94928 6.66797 5.83333M1.66797 8.33333H18.3346L15.0013 17.5H5.0013L1.66797 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </figure>
         {%- endfor -%}
       </div>
@@ -96,7 +96,8 @@
     .sk-lb__img { flex: 0 0 100%; order: var(--o); scroll-snap-align: center; scroll-snap-stop: always; transform-origin: center center; will-change: transform; }
     .sk-lb__img img, .sk-lb__img .sk-ph { aspect-ratio: 2 / 3; height: auto; }
     .sk-lb__act { display: flex; justify-content: center; padding: 20px 0; }
-    .sk-lb__shop { height: 44px; min-width: 162px; padding: 4px 20px; border: 0; border-radius: 40px; background: #000; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+    .sk-lb__shop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 162px; padding: 4px 20px; border: 0; border-radius: 40px; background: #000; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+    .sk-lb__shop-ico { width: 14px; height: 14px; flex: none; }
     .sk-lb__sheet { display: block; position: sticky; bottom: 0; z-index: 70; }
     .sk-lb__sheet-in { background: rgba(0,0,0,.8); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); border-radius: 30px 30px 0 0; color: #fff; overflow: hidden; }
     .sk-lb__sheet-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; border: 0; border-bottom: .8px solid rgba(255,255,255,.08); background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
@@ -111,15 +112,15 @@
     .sk-lb__panel { display: none; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
     .sk-lb__panel > * { min-width: 0; }
     .sk-lb__panel.is-active { display: grid; }
-    .sk-lb__sheet .sk-lb__card { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 15px; background: none; border: 0; border-radius: 0; overflow: visible; }
+    .sk-lb__sheet .sk-lb__card { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; padding: 20px 15px 24px; background: none; border: 0; border-radius: 0; overflow: visible; }
     .sk-lb__sheet .sk-lb__cmedia { flex: none; width: 70px; height: 70px; aspect-ratio: auto; border-radius: 12px; }
     .sk-lb__sheet .sk-lb__qv, .sk-lb__sheet .sk-lb__sw, .sk-lb__sheet .sk-lb__choose { display: none; }
     .sk-lb__sheet .sk-lb__cinfo { padding: 0; text-align: center; width: 100%; display: flex; flex-direction: column; gap: 0; }
-    .sk-lb__sheet .sk-lb__ctitle { color: #fff; font-size: 12px; line-height: 18px; }
-    .sk-lb__sheet .sk-lb__cbottom { min-height: 0; margin-top: 0; }
+    .sk-lb__sheet .sk-lb__ctitle { color: #fff; font-size: 12px; line-height: 18px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 36px; }
+    .sk-lb__sheet .sk-lb__cbottom { min-height: 0; margin-top: 6px; }
     .sk-lb__sheet .sk-lb__cprice { display: block; color: #fff; font-size: 12px; line-height: 16px; font-weight: 400; opacity: 1; }
     .sk-lb__sheet .sk-lb__cprice s { color: #fff; }
-    .sk-lb__atc { display: block; min-width: 107px; height: 42px; margin: 0 auto; padding: 4px 20px; border: 0; border-radius: 40px; background: #000; color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+    .sk-lb__atc { display: block; min-width: 107px; height: 42px; margin: 14px auto 0; padding: 4px 20px; border: 0; border-radius: 40px; background: #000; color: #fff; font: inherit; font-size: 12px; cursor: pointer; }
   }
 {% endstylesheet %}
 
@@ -184,7 +185,7 @@
         var tg = sheet.querySelector('[data-lb-toggle]');
         function setOpen(o) { sheet.classList.toggle('is-open', o); tg.setAttribute('aria-expanded', o); }
         tg.addEventListener('click', function () { setOpen(!sheet.classList.contains('is-open')); });
-        [].forEach.call(this.querySelectorAll('[data-lb-open]'), function (b) { b.addEventListener('click', function () { setOpen(true); }); });
+        [].forEach.call(this.querySelectorAll('[data-lb-open]'), function (b) { b.addEventListener('click', function () { setOpen(!sheet.classList.contains('is-open')); }); });
       }
       function cover() {
         if (desktop()) { imgs.forEach(function (el) { el.style.transform = ''; }); return; }
