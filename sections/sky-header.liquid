@@ -1,5 +1,5 @@
 {%- assign solid = section.settings.always_solid -%}
-<sky-header class="sk-hd{% if solid %} is-solid{% endif %}" data-transparent="{{ section.settings.transparent_on_top }}" data-solid-forced="{{ solid }}" style="--hd-fg: {{ section.settings.fg }};">
+<sky-header class="sk-hd{% if solid %} is-solid{% endif %}" data-transparent="{{ section.settings.transparent_on_top }}" data-solid-forced="{{ solid }}" style="--hd-fg: {{ section.settings.fg }}; --hd-logo-m: {{ section.settings.logo_width_mobile }}px;">
   <div class="sk-hd__bar">
     <div class="sk-hd__inner">
       <div class="sk-hd__left">
@@ -17,7 +17,7 @@
       </a>
 
       <button type="button" class="sk-hd__pill" data-search-open aria-label="Search">
-        <span>Search for</span>
+        <span>Searching for...</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="M11 11l3 3"/></svg>
       </button>
 
@@ -205,19 +205,24 @@
   @media (min-width: 1025px) and (hover: hover) { .sk-hd__btn:hover .sk-hd__i { transform: translateY(-100%); } }
   .sk-hd__count { position: absolute; top: -3px; right: -3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #c90c2c; color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
   .sk-hd__pill { display: none; }
-  @media (max-width: 749px) {
-    :root { --sk-header-h: 62px; }
-    .sk-hd__inner { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom-color: transparent; }
+  @media (max-width: 1024px) {
+    :root { --sk-header-h: 75px; }
+    .sk-hd__inner { display: flex; align-items: center; gap: 20px; padding: 10px 25px; border-bottom-color: transparent; }
     .sk-hd__left, .sk-hd__right { flex: none; }
-    .sk-hd__logo { font-size: 30px; }
-    .sk-hd__logo img { max-width: 92px; height: auto; }
-    .sk-hd__pill { display: flex; flex: 1; align-items: center; justify-content: space-between; min-width: 0; height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 13px; opacity: .95; }
+    .sk-hd__logo { font-size: 30px; flex: none; }
+    .sk-hd__logo img { width: var(--hd-logo-m, 90px) !important; max-width: none; height: auto; }
+    .sk-hd__pill { display: flex; flex: 1; align-items: center; justify-content: space-between; min-width: 0; height: 50px; padding: 0 15px 0 20px; border: 0; border-radius: 999px; background: #fff; color: #000; font: inherit; font-size: 14px; }
     .sk-hd__pill span { color: rgba(0,0,0,.55); overflow: hidden; white-space: nowrap; }
     .sk-hd__search, .sk-hd__account { display: none; }
     .sk-hd .sk-hd__bar { background: var(--sk-bg); color: #000; }
-    .sk-hd .sk-hd__btn { background: transparent; }
+    .sk-hd .sk-hd__btn { width: 24px; height: 24px; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .sk-hd .sk-hd__count { top: 0; right: -5px; }
     .sk-hd .sk-hd__spacer { height: var(--sk-header-h); }
-    .sk-hd__pill { box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  }
+  @media (max-width: 767px) {
+    :root { --sk-header-h: 65px; }
+    .sk-hd__inner { gap: 10px; padding: 10px 15px; }
+    .sk-hd__pill { height: 45px; }
   }
   .sk-hd__spacer { height: 0; }
   .sk-hd.is-solid .sk-hd__bar { background: var(--sk-bg); color: #000; box-shadow: 0 1px 0 var(--sk-line); }
@@ -411,6 +416,7 @@
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 120 },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (phone and tablet)", "min": 40, "max": 160, "step": 10, "unit": "px", "default": 90 },
     { "type": "image_picker", "id": "drawer_logo", "label": "Logo inside the menu (optional, otherwise the header logo)" },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
     { "type": "text", "id": "categories_heading", "label": "Popular categories heading", "default": "Popular Categories" },
