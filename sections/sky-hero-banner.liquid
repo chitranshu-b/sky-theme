@@ -74,6 +74,12 @@
     .sk-hero__marquee span { font-size: clamp(90px, 24vw, 150px); }
     .sk-hero__content { padding-top: 24px; flex-shrink: 0; }
   }
+  /* phone only: no description, running text + heading + button sit low so the picture's subject stays clear */
+  @media (max-width: 767px) {
+    .sk-hero__text { display: none; }
+    .sk-hero__marquee { align-items: flex-end; padding-top: 120px; }
+    .sk-hero__content { padding-top: 0; padding-bottom: 36px; gap: 20px; }
+  }
     @media (prefers-reduced-motion: reduce) { .sk-hero__marquee .sk-marquee__inner { animation: none; } }
 {% endstylesheet %}
 
