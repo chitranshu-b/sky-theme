@@ -16,8 +16,9 @@
   .sk-dock { display: none; }
   @media (max-width: 1024px) {
     body { padding-bottom: 88px; }
-    .sk-dock { position: fixed; z-index: 58; left: 0; right: 0; bottom: 10px; box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 0 10px; display: grid; grid-template-columns: 1fr 60px; gap: 8px; align-items: stretch; transform: translateY(0); transition: transform 1.1s cubic-bezier(.4, 0, .2, 1); }
-    .sk-dock.is-away { transform: translateY(84px); }
+    .sk-dock { position: fixed; z-index: 58; left: 0; right: 0; bottom: 10px; box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 0 10px; display: grid; grid-template-columns: 1fr 60px; gap: 8px; align-items: stretch; transition: transform 1.1s cubic-bezier(.4, 0, .2, 1); }
+    .sk-dock { transform: translateY(84px); }
+    body:has(.sk-hd.is-hidden) .sk-dock { transform: translateY(0); }
     .sk-dock__pill { flex: 1; display: flex; align-items: center; justify-content: center; height: 60px; padding: 10px 20px; box-sizing: border-box; border-radius: 50px; background: rgba(103,103,103,.3); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); color: #fff; box-shadow: 0 2px 14px 2px rgba(0,0,0,.25); }
     .sk-dock__pill a, .sk-dock__pill button, .sk-dock__cart { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; flex: 1 1 auto; padding: 0; border: 0; background: none; color: inherit; font-size: 10px; line-height: 12px; }
     .sk-dock__pill a, .sk-dock__pill button { height: 40px; }
@@ -29,21 +30,6 @@
 {% endstylesheet %}
 
 {% javascript %}
-  (function () {
-    var last = window.scrollY, ticking = false;
-    function update() {
-      ticking = false;
-      var dock = document.querySelector('.sk-dock');
-      if (!dock) return;
-      var y = window.scrollY, dy = y - last;
-      if (y < 120) dock.classList.add('is-away');          /* top of the page: header is in view */
-      else if (dy > 4) dock.classList.remove('is-away');   /* moving down the page: show */
-      else if (dy < -4) dock.classList.add('is-away');     /* moving up the page: hide */
-      if (Math.abs(dy) > 4) last = y;
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    document.addEventListener('DOMContentLoaded', function () { var d = document.querySelector('.sk-dock'); if (d && window.scrollY < 120) d.classList.add('is-away'); });
-  })();
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-dock]');
     if (!b) return;

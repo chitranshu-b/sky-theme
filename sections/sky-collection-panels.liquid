@@ -95,8 +95,9 @@
     .sk-cp__title { font-size: 42px; }
     .sk-cp__panel { padding: 40px 20px; }
     .sk-cp .sk-cp__chips { left: 10px; }
-    .sk-cp__fig--a { left: 0; }
-    .sk-cp__fig--b { left: 0; opacity: 0; }
+    /* both model images show together, like the phone (even without hover) */
+    .sk-cp .sk-cp__fig--a { left: -8.3%; transition: none; }
+    .sk-cp .sk-cp__fig--b { left: 14.8%; opacity: 1; transition: none; }
   }
   @media (max-width: 749px) {
     .sk-cp__panel { display: flex; flex-direction: column; padding: 30px 0; }
