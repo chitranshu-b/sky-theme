@@ -75,7 +75,7 @@
         "m8": {
           "type": "video_text",
           "settings": {
-            "text": "Drop",
+            "text": "DROP",
             "video": "shopify://files/videos/Drop Video.mp4",
             "image": "shopify://shop_images/Drop_Image.jpg",
             "new_row": false
@@ -248,8 +248,8 @@
       ],
       "settings": {
         "heading": "Fresh picks just dropped",
-        "columns": 4,
-        "limit": 12,
+        "columns": 5,
+        "limit": 15,
         "show_view_all": false,
         "pt": 30,
         "pb": 0
