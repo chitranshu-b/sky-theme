@@ -414,9 +414,6 @@
     }
   }
   if (!customElements.get('sky-header')) customElements.define('sky-header', SkyHeader);
-{% endjavascript %}
-
-{% javascript %}
   (function () {
     function run(el) {
       var full = el.getAttribute('data-sk-type') || '';
@@ -441,6 +438,7 @@
     document.addEventListener('shopify:section:load', init);
   })();
 {% endjavascript %}
+
 
 {% schema %}
 {
