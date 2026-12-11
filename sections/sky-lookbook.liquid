@@ -91,13 +91,13 @@
     .sk-lb__pin { position: static; height: auto; display: block; overflow: visible; padding: 30px 0 0; }
     .sk-lb__left { height: auto; overflow: visible; }
     .sk-lb__head, .sk-lb__right { display: none; }
-    .sk-lb__track { --lb-gap: 0px; height: auto; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0; scrollbar-width: none; align-items: flex-start; }
+    .sk-lb__track { --lb-gap: 0px; height: auto; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 22.22%; scrollbar-width: none; align-items: flex-start; }
     .sk-lb__track::-webkit-scrollbar { display: none; }
-    .sk-lb__img { flex: 0 0 100%; order: var(--o); scroll-snap-align: start; scroll-snap-stop: always; }
+    .sk-lb__img { flex: 0 0 55.56%; order: var(--o); scroll-snap-align: center; scroll-snap-stop: always; transform-origin: center center; will-change: transform; }
     .sk-lb__img img, .sk-lb__img .sk-ph { aspect-ratio: 2 / 3; height: auto; }
     .sk-lb__act { display: flex; justify-content: center; padding: 20px 0; }
     .sk-lb__shop { height: 44px; min-width: 162px; padding: 4px 20px; border: 0; border-radius: 40px; background: #000; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
-    .sk-lb__sheet { display: block; position: sticky; bottom: 0; z-index: 9; }
+    .sk-lb__sheet { display: block; position: sticky; bottom: 0; z-index: 70; }
     .sk-lb__sheet-in { background: rgba(0,0,0,.8); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); border-radius: 30px 30px 0 0; color: #fff; overflow: hidden; }
     .sk-lb__sheet-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; border: 0; border-bottom: .8px solid rgba(255,255,255,.08); background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
     .sk-lb__sheet-head span { display: flex; flex-direction: column; gap: 8px; }
@@ -180,12 +180,21 @@
         }
         function setPanel(i) { panels.forEach(function (x, j) { x.classList.toggle('is-active', j === i); }); }
         setPanel(0);
-        track.addEventListener('scroll', function () { if (desktop() || !track.clientWidth) return; setPanel(Math.max(0, Math.min(panels.length - 1, Math.round(track.scrollLeft / track.clientWidth)))); }, { passive: true });
+        track.addEventListener('scroll', function () { if (desktop()) return; var w = imgs[0] ? imgs[0].offsetWidth : 0; if (w) setPanel(Math.max(0, Math.min(panels.length - 1, Math.round(track.scrollLeft / w)))); }, { passive: true });
         var tg = sheet.querySelector('[data-lb-toggle]');
         function setOpen(o) { sheet.classList.toggle('is-open', o); tg.setAttribute('aria-expanded', o); }
         tg.addEventListener('click', function () { setOpen(!sheet.classList.contains('is-open')); });
         [].forEach.call(this.querySelectorAll('[data-lb-open]'), function (b) { b.addEventListener('click', function () { setOpen(true); }); });
       }
+      function cover() {
+        if (desktop()) { imgs.forEach(function (el) { el.style.transform = ''; }); return; }
+        var w = imgs[0] ? imgs[0].offsetWidth : 0; if (!w) return;
+        var cx = track.scrollLeft + track.clientWidth / 2;
+        imgs.forEach(function (el) { var d = Math.abs(el.offsetLeft + w / 2 - cx) / w; el.style.transform = 'scale(' + Math.max(.5, 1 - .15 * 1.2 * Math.min(d, 2)) + ')'; });
+      }
+      track.addEventListener('scroll', cover, { passive: true });
+      window.addEventListener('resize', cover);
+      cover(); window.addEventListener('load', cover);
       Sky.onScroll(update);
       window.addEventListener('resize', measure);
       window.addEventListener('load', measure);
