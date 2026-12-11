@@ -188,10 +188,10 @@
         [].forEach.call(this.querySelectorAll('[data-lb-open]'), function (b) { b.addEventListener('click', function () { setOpen(!sheet.classList.contains('is-open')); }); });
       }
       function cover() {
-        if (desktop()) { imgs.forEach(function (el) { el.style.transform = ''; }); return; }
+        if (desktop()) { imgs.forEach(function (el) { el.style.transform = ''; var a = el.querySelector('.sk-lb__act'); if (a) { a.style.opacity = ''; a.style.pointerEvents = ''; a.style.visibility = ''; } }); return; }
         var w = imgs[0] ? imgs[0].offsetWidth : 0; if (!w) return;
         var cx = track.scrollLeft + track.clientWidth / 2;
-        imgs.forEach(function (el) { var d = Math.abs(el.offsetLeft + w / 2 - cx) / w; el.style.transform = 'scale(' + Math.max(.5, 1 - .15 * 1.2 * Math.min(d, 2)) + ')'; });
+        imgs.forEach(function (el) { var d = Math.abs(el.offsetLeft + w / 2 - cx) / w; el.style.transform = 'scale(' + Math.max(.5, 1 - .15 * 1.2 * Math.min(d, 2)) + ')'; var a = el.querySelector('.sk-lb__act'); if (a) { var o = Math.max(0, Math.min(1, 1 - d * 2.5)); a.style.opacity = o; a.style.pointerEvents = o > .5 ? '' : 'none'; a.style.visibility = o <= 0.01 ? 'hidden' : ''; } });
       }
       track.addEventListener('scroll', cover, { passive: true });
       window.addEventListener('resize', cover);
