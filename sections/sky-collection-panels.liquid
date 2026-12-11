@@ -40,6 +40,8 @@
       </div>
     {%- endfor -%}
   </div>
+  <button type="button" class="sk-cp__arrow sk-cp__arrow--prev" data-cp-prev aria-label="Previous" disabled><svg viewBox="0 0 10 10" width="12" height="9" fill="none"><path d="M8.34 5.18H2.06M5.05 1.67L1.56 5.16l3.49 3.22" stroke="currentColor" stroke-linecap="round"/></svg></button>
+  <button type="button" class="sk-cp__arrow sk-cp__arrow--next" data-cp-next aria-label="Next"><svg viewBox="0 0 10 10" width="12" height="9" fill="none"><path d="M1.66 5.18h6.28M4.95 1.67l3.49 3.49-3.49 3.22" stroke="currentColor" stroke-linecap="round"/></svg></button>
 </section>
 </div>
 
@@ -72,22 +74,31 @@
   .sk-cp__panel:hover .sk-cp__chip, .sk-cp__panel:focus-within .sk-cp__chip { opacity: 1; transform: none; }
   @media (hover: none) { .sk-cp__chips { display: none; } }
   .sk-cp__cta { position: relative; z-index: 3; display: flex; width: max-content; margin: 11px 0 0 auto; }
+  .sk-cp__arrow { display: none; }
   /* ---- phone + tablet: panels become a swipe slider (like Sky), chips always visible ---- */
-  @media (max-width: 1024px) {
+  @media (max-width: 749px) {
     .sk-cp__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     .sk-cp__grid::-webkit-scrollbar { display: none; }
     .sk-cp__panel { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; border-right: 0; }
     .sk-cp .sk-cp__chips { display: grid; }
     .sk-cp__chip { opacity: 1; transform: none; }
     .sk-cp__fig--a, .sk-cp__fig--b { transition: none; }
+    .sk-cp { position: relative; }
+    .sk-cp__arrow { position: absolute; z-index: 5; top: 50%; translate: 0 -50%; display: flex; align-items: center; justify-content: center; width: 32px; height: 36px; padding: 0; border: .8px solid #e5e5e5; border-radius: 10px; background: #fff; color: #000; }
+    .sk-cp__arrow--prev { left: 15px; }
+    .sk-cp__arrow--next { right: 15px; }
+    .sk-cp__arrow:disabled { opacity: .4; }
   }
-  @media (min-width: 768px) and (max-width: 1024px) {
+  @media (min-width: 750px) and (max-width: 1024px) {
+    .sk-cp .sk-cp__chips { display: grid; }
+    .sk-cp__chip { opacity: 1; transform: none; }
     .sk-cp__title { font-size: 42px; }
+    .sk-cp__panel { padding: 40px 20px; }
     .sk-cp .sk-cp__chips { left: 10px; }
     .sk-cp__fig--a { left: 0; }
     .sk-cp__fig--b { left: 0; opacity: 0; }
   }
-  @media (max-width: 767px) {
+  @media (max-width: 749px) {
     .sk-cp__panel { display: flex; flex-direction: column; padding: 30px 0; }
     .sk-cp__eyebrow, .sk-cp__title { padding: 0 15px; }
     .sk-cp__title { font-size: 32px; line-height: 1.2; margin-top: 9px; }
@@ -101,6 +112,28 @@
     .sk-cp__chip { flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 8px; padding: 8px 10px; font-size: 10px; line-height: 12px; }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function bind(sec) {
+      if (sec.__cpArrows) return; sec.__cpArrows = true;
+      var grid = sec.querySelector('.sk-cp__grid'), prev = sec.querySelector('[data-cp-prev]'), next = sec.querySelector('[data-cp-next]');
+      if (!grid || !prev || !next) return;
+      function state() {
+        var max = grid.scrollWidth - grid.clientWidth - 2;
+        prev.disabled = grid.scrollLeft <= 2; next.disabled = grid.scrollLeft >= max;
+      }
+      prev.addEventListener('click', function () { grid.scrollBy({ left: -grid.clientWidth, behavior: 'smooth' }); });
+      next.addEventListener('click', function () { grid.scrollBy({ left: grid.clientWidth, behavior: 'smooth' }); });
+      grid.addEventListener('scroll', state, { passive: true });
+      window.addEventListener('resize', state);
+      state();
+    }
+    function init() { document.querySelectorAll('.sk-cp').forEach(bind); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    document.addEventListener('shopify:section:load', init);
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
