@@ -254,8 +254,8 @@
       ],
       "settings": {
         "heading": "Fresh picks just dropped",
-        "columns": 5,
-        "limit": 15,
+        "columns": 4,
+        "limit": 16,
         "show_view_all": false,
         "pt": 30,
         "pb": 0
