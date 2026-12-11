@@ -72,6 +72,34 @@
   .sk-cp__panel:hover .sk-cp__chip, .sk-cp__panel:focus-within .sk-cp__chip { opacity: 1; transform: none; }
   @media (hover: none) { .sk-cp__chips { display: none; } }
   .sk-cp__cta { position: relative; z-index: 3; display: flex; width: max-content; margin: 11px 0 0 auto; }
+  /* ---- phone + tablet: panels become a swipe slider (like Sky), chips always visible ---- */
+  @media (max-width: 1024px) {
+    .sk-cp__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .sk-cp__grid::-webkit-scrollbar { display: none; }
+    .sk-cp__panel { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; border-right: 0; }
+    .sk-cp .sk-cp__chips { display: grid; }
+    .sk-cp__chip { opacity: 1; transform: none; }
+    .sk-cp__fig--a, .sk-cp__fig--b { transition: none; }
+  }
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .sk-cp__title { font-size: 42px; }
+    .sk-cp .sk-cp__chips { left: 10px; }
+    .sk-cp__fig--a { left: 0; }
+    .sk-cp__fig--b { left: 0; opacity: 0; }
+  }
+  @media (max-width: 767px) {
+    .sk-cp__panel { display: flex; flex-direction: column; padding: 30px 0; }
+    .sk-cp__eyebrow, .sk-cp__title { padding: 0 15px; }
+    .sk-cp__title { font-size: 32px; line-height: 1.2; margin-top: 9px; }
+    .sk-cp__cta { order: 2; position: relative; display: inline-flex; align-items: center; width: auto; align-self: center; margin: 8px 0 0; padding-left: 12px; font-size: 12px; line-height: 18px; text-transform: capitalize; text-decoration: none; background-image: none; }
+    .sk-cp__cta::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #ff4400; }
+    .sk-cp__figures { order: 3; margin-top: 11px; flex: none; }
+    .sk-cp__fig--a { left: -8.3%; }
+    .sk-cp__fig--b { left: 14.8%; opacity: 1; }
+    .sk-cp .sk-cp__chips { order: 4; position: static; transform: none; display: flex; gap: 4px; justify-items: initial; margin-top: 10px; padding: 0 15px; overflow-x: auto; scrollbar-width: none; max-width: 100%; box-sizing: border-box; }
+    .sk-cp__chips::-webkit-scrollbar { display: none; }
+    .sk-cp__chip { flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 8px; padding: 8px 10px; font-size: 10px; line-height: 12px; }
+  }
 {% endstylesheet %}
 
 {% schema %}
