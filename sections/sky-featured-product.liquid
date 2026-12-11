@@ -17,13 +17,13 @@
         {%- for m in product.media limit: 10 -%}
           <img class="{% if forloop.first %}is-active{% endif %}" data-img="{{ forloop.index0 }}" src="{{ m.preview_image | image_url: width: 1200 }}" alt="{{ m.alt | escape }}" width="1000" height="1000" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
         {%- endfor -%}
-        {%- if product.media.size > 1 -%}
-          <div class="sk-fp__arrows">
-            <button type="button" data-nav="-1" aria-label="Previous image"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H1M5 1L1 5l4 4"/></svg></button>
-            <button type="button" data-nav="1" aria-label="Next image"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h14M11 1l4 4-4 4"/></svg></button>
-          </div>
-        {%- endif -%}
       </div>
+      {%- if product.media.size > 1 -%}
+        <div class="sk-fp__arrows">
+          <button type="button" data-nav="-1" aria-label="Previous image"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5H1M5 1L1 5l4 4"/></svg></button>
+          <button type="button" data-nav="1" aria-label="Next image"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h14M11 1l4 4-4 4"/></svg></button>
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="sk-fp__info">
@@ -164,7 +164,9 @@
   @media (max-width: 989px) {
     .sk-fp { --fp-media: 100%; }
     .sk-fp__grid { flex-direction: column; } .sk-fp__media { flex: none; max-width: none; width: 100%; position: relative; top: auto; display: block; }
-    .sk-fp__thumbs, .sk-fp__arrows { display: none; }
+    .sk-fp__thumbs { display: none; }
+    .sk-fp__arrows { right: 15px; bottom: 35px; }
+    .sk-fp__arrows button { width: 36px; height: 44px; border-radius: 12px; }
     .sk-fp__stage { margin-left: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
     .sk-fp__stage::-webkit-scrollbar { display: none; }
     .sk-fp__stage img { position: static; flex: 0 0 100%; width: 100%; height: 100%; opacity: 1; scroll-snap-align: start; scroll-snap-stop: always; }
