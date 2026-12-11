@@ -20,7 +20,7 @@
       </a>
 
       <button type="button" class="sk-hd__pill" data-search-open aria-label="Search">
-        <span>Searching for...</span>
+        <span data-sk-type="{{ section.settings.search_typing_text | escape }}">{{ section.settings.search_typing_text }}</span>
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.8"/><path d="M11 11l3 3"/></svg>
       </button>
 
@@ -416,12 +416,39 @@
   if (!customElements.get('sky-header')) customElements.define('sky-header', SkyHeader);
 {% endjavascript %}
 
+{% javascript %}
+  (function () {
+    function run(el) {
+      var full = el.getAttribute('data-sk-type') || '';
+      if (!full || el.__skTyping) return;
+      el.__skTyping = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var n = 0, dir = 1;
+      function tick() {
+        if (!el.isConnected) return;
+        n += dir;
+        el.textContent = full.slice(0, n) || '\u00a0';
+        var d;
+        if (dir === 1) { if (n >= full.length) { dir = -1; d = 2000; } else d = 55; }
+        else { if (n <= 0) { dir = 1; d = 80; } else d = 28; }
+        setTimeout(tick, d);
+      }
+      el.textContent = '\u00a0';
+      setTimeout(tick, 300);
+    }
+    function init() { document.querySelectorAll('.sk-hd__pill [data-sk-type]').forEach(run); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    document.addEventListener('shopify:section:load', init);
+  })();
+{% endjavascript %}
+
 {% schema %}
 {
   "name": "Header",
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 120 },
+    { "type": "text", "id": "search_typing_text", "label": "Search pill typing text (phone and tablet)", "default": "Searching for..." },
     { "type": "image_picker", "id": "logo_mobile", "label": "Logo for phone and tablet (dark/black logo)", "info": "Desktop header uses the white logo above; phone and tablet have a light header, so upload a black logo here." },
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width (phone and tablet)", "min": 40, "max": 160, "step": 10, "unit": "px", "default": 90 },
     { "type": "image_picker", "id": "drawer_logo", "label": "Logo inside the menu (optional, otherwise the header logo)" },
