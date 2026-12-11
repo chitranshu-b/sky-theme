@@ -171,6 +171,7 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+      <div class="sk-drawer__foot"><a href="{{ routes.account_url }}" class="sk-drawer__acct">Account</a></div>
     </div>
 
     {%- if big_cards contains 'sk-bc' -%}
@@ -292,27 +293,27 @@
   .sk-drawer.is-open .sk-pc { transition-delay: .9s; } .sk-drawer.is-open .sk-loc { transition-delay: 1s; }
 
 
-  /* ---- mobile menu: bottom sheet like Sky (phones) ---- */
-  .sk-drawer__title, .sk-mpromo { display: none; }
-  @media (max-width: 767px) {
+  /* ---- mobile + tablet menu: bottom sheet like Sky ---- */
+  .sk-drawer__title, .sk-mpromo, .sk-drawer__foot { display: none; }
+  .sk-drawer > .sk-drawer__scrim { -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); }
+  @media (max-width: 1024px) {
     .sk-drawer__panel { background: #e0e0e4; }
-    .sk-drawer__top { position: relative; padding: 10px 20px; min-height: 56px; }
-    .sk-drawer__top::before { content: ""; position: absolute; top: 10px; left: 50%; width: 66px; height: 5px; margin-left: -33px; border-radius: 20px; background: rgba(58,58,58,.4); }
+    .sk-drawer__top { position: relative; padding: 20px; min-height: 76px; }
     .sk-drawer__logo { display: none; }
-    .sk-drawer__title { display: block; font-size: 12px; line-height: 16px; color: #3a3a3a; padding-top: 10px; }
-    .sk-drawer__close { opacity: 0; pointer-events: none; }
+    .sk-drawer__title { display: block; font-size: 14px; line-height: 21px; color: #3a3a3a; }
+    .sk-drawer__close { width: 36px; height: 36px; }
     .sk-drawer__level { padding: 0; }
     .sk-dm { padding: 0 20px 30px; }
     .sk-dm__label { display: none; }
     .sk-dm > ul > li { margin-block: 0; padding-block: 8px; }
-    .sk-dm a, .sk-dm summary { font-size: 26px; }
+    .sk-dm a, .sk-dm summary { font-size: 38px; }
     .sk-dm__more { width: 30px; height: 30px; background: #fff; }
     .sk-dm__more:hover { background: #fff; }
     .sk-dm__back { display: flex; width: 100%; margin: 0; padding: 20px; border-bottom: .8px solid rgba(0,0,0,.07); }
     .sk-dm__back svg { box-sizing: content-box; width: 8px; height: 13px; padding: 8.5px 11px; border-radius: 50%; background: #fff; }
     .sk-pc { display: none; }
     .sk-mpromo { display: block; margin: 0; padding: 35px 20px 20px; border-top: .8px solid rgba(0,0,0,.07); }
-    .sk-mpromo__list { display: grid; grid-auto-flow: column; grid-auto-columns: 68vw; gap: 15px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+    .sk-mpromo__list { display: grid; grid-auto-flow: column; grid-auto-columns: 45vw; gap: 15px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
     .sk-mpromo__list::-webkit-scrollbar { display: none; }
     .sk-mpromo .sk-bc { margin: 0; border-radius: 15px; scroll-snap-align: start; opacity: 1; transform: translateY(10rem); transition: transform .5s cubic-bezier(.3,1,.3,1); }
     .sk-drawer.is-open .sk-mpromo .sk-bc { transform: none; }
@@ -320,6 +321,17 @@
     .sk-mpromo .sk-bc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.04) 37%); pointer-events: none; }
     .sk-mpromo .sk-bc span { z-index: 1; left: 20px; top: 20px; font-size: 14px; line-height: 18px; text-shadow: none; }
     .sk-loc { margin: 0; padding: 0 20px 30px; }
+    .sk-drawer__foot { display: flex; align-items: center; justify-content: space-between; padding: 20px; }
+    .sk-drawer__acct { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 4px 20px; border-radius: 40px; background: #000; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .1px; text-transform: uppercase; }
+  }
+  @media (min-width: 768px) and (max-width: 1024px) { .sk-drawer__panel { width: 550px; } }
+  @media (max-width: 767px) {
+    .sk-drawer__top { padding: 10px 20px; min-height: 56px; }
+    .sk-drawer__top::before { content: ""; position: absolute; top: 10px; left: 50%; width: 66px; height: 5px; margin-left: -33px; border-radius: 20px; background: rgba(58,58,58,.4); }
+    .sk-drawer__title { font-size: 12px; line-height: 16px; padding-top: 10px; }
+    .sk-drawer__close { opacity: 0; pointer-events: none; }
+    .sk-dm a, .sk-dm summary { font-size: 26px; }
+    .sk-mpromo__list { grid-auto-columns: 68vw; }
   }
 
   /* link text "roll" hover */
