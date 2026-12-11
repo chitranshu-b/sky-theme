@@ -108,7 +108,8 @@
     .sk-lb__sheet-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.4,0,.2,1), opacity .3s; }
     .sk-lb__sheet-body > div { overflow: hidden; min-height: 0; }
     .sk-lb__sheet.is-open .sk-lb__sheet-body { grid-template-rows: 1fr; opacity: 1; }
-    .sk-lb__panel { display: none; grid-template-columns: repeat(2, 1fr); }
+    .sk-lb__panel { display: none; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+    .sk-lb__panel > * { min-width: 0; }
     .sk-lb__panel.is-active { display: grid; }
     .sk-lb__sheet .sk-lb__card { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 15px; background: none; border: 0; border-radius: 0; overflow: visible; }
     .sk-lb__sheet .sk-lb__cmedia { flex: none; width: 70px; height: 70px; aspect-ratio: auto; border-radius: 12px; }
