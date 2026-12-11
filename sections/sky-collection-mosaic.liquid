@@ -70,6 +70,11 @@
   .sk-mos__word { position: relative; display: block; font-family: var(--sk-font-head); font-weight: 700; font-size: calc(var(--sk-ts, 200px) * .8); line-height: 1; text-transform: uppercase; white-space: nowrap; color: transparent; }
   .sk-mos__defs { position: absolute; width: 0; height: 0; }
   .sk-mos__cpt { font-family: var(--sk-font-head); font-weight: 700; font-size: calc(var(--sk-ts, 200px) * .8); }
+  /* tablet: shrink the big word so the row fits and the tiles keep a good width */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .sk-mos__word, .sk-mos__cpt { font-size: calc(var(--sk-ts, 200px) * .5); }
+    .sk-mos__tile { min-width: 120px; }
+  }
   @media (max-width: 767px) {
     .sk-mos__row { overflow: auto hidden; margin-inline-end: -16px; scrollbar-width: none; }
     .sk-mos__row::-webkit-scrollbar { display: none; }
