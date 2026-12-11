@@ -1,9 +1,14 @@
 {%- assign s = section.settings -%}
 <div class="sk-space" style="padding-top: {{ section.settings.pt }}px; padding-bottom: {{ section.settings.pb }}px;">
-<section class="sk-hero" style="--hero-h: {{ s.height }}vh; --hero-ov: {{ s.overlay | divided_by: 100.0 }}; --mq-size: {{ s.marquee_size }}px; --hero-fg: {{ s.text_color }};">
+<section class="sk-hero{% if s.hide_mobile %} sk-hide-m{% endif %}" style="--hero-h: {{ s.height }}vh; --hero-ov: {{ s.overlay | divided_by: 100.0 }}; --mq-size: {{ s.marquee_size }}px; --hero-fg: {{ s.text_color }}; --hero-hm: {{ s.height_mobile }}svh; --hero-pos: {{ s.image_focus_x }}% {{ s.image_focus_y }}%;">
   <div class="sk-hero__bg">
     {%- if s.image != blank -%}
+      <picture>
+        {%- if s.image_mobile != blank -%}
+        <source media="(max-width: 767px)" srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w, {{ s.image_mobile | image_url: width: 1500 }} 1500w" sizes="100vw">
+        {%- endif -%}
       <img src="{{ s.image | image_url: width: 2000 }}" srcset="{{ s.image | image_url: width: 900 }} 900w, {{ s.image | image_url: width: 1500 }} 1500w, {{ s.image | image_url: width: 2400 }} 2400w" sizes="100vw" alt="{{ s.image.alt | escape }}" width="2000" height="{{ 2000 | divided_by: s.image.aspect_ratio | round }}" fetchpriority="high">
+      </picture>
     {%- else -%}
       {{ 'hero-apparel-1' | placeholder_svg_tag: 'sk-ph' }}
     {%- endif -%}
@@ -37,9 +42,12 @@
 </div>
 
 {% stylesheet %}
+  .sk-hero.sk-hide-m { }
+  @media (max-width: 767px) { .sk-hero.sk-hide-m { display: none; } }
   .sk-hero { position: relative; display: flex; align-items: flex-end; min-height: max(520px, var(--hero-h)); overflow: hidden; color: var(--hero-fg); background: #000; }
   .sk-hero__bg { position: absolute; inset: 0; }
-  .sk-hero__bg img, .sk-hero__bg .sk-ph { width: 100%; height: 100%; object-fit: cover; }
+  .sk-hero__bg picture { display: block; width: 100%; height: 100%; }
+  .sk-hero__bg img, .sk-hero__bg .sk-ph { width: 100%; height: 100%; object-fit: cover; object-position: var(--hero-pos, 50% 50%); }
   .sk-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,calc(var(--hero-ov) * 1)), rgba(0,0,0,calc(var(--hero-ov) * .22)) 26%, rgba(0,0,0,calc(var(--hero-ov) * .1)) 100%); }
   .sk-hero__marquee { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); overflow: hidden; mix-blend-mode: overlay; pointer-events: none; white-space: nowrap; }
   .sk-hero__marquee .sk-marquee__inner { display: inline-flex; align-items: center; width: max-content; animation: sk-mq 14s linear infinite; }
@@ -59,6 +67,13 @@
   .sk-hero .sk-btn__icon { width: 38px; height: 38px; }
   .sk-hero__text { max-width: 44%; font-size: 16px; line-height: 1.5; font-weight: 400; }
   @media (max-width: 749px) { .sk-hero__text { max-width: 100%; } }
+  /* phone + tablet: image keeps its focus, running text sits in the free space above the content so nothing overlaps */
+  @media (max-width: 1024px) {
+    .sk-hero { flex-direction: column; align-items: stretch; justify-content: flex-end; min-height: max(520px, var(--hero-hm, 85svh)); }
+    .sk-hero__marquee { position: relative; top: auto; left: auto; right: auto; transform: none; flex: 1 1 auto; display: flex; align-items: center; min-height: 120px; padding-top: 80px; z-index: 1; }
+    .sk-hero__marquee span { font-size: clamp(90px, 24vw, 150px); }
+    .sk-hero__content { padding-top: 24px; flex-shrink: 0; }
+  }
     @media (prefers-reduced-motion: reduce) { .sk-hero__marquee .sk-marquee__inner { animation: none; } }
 {% endstylesheet %}
 
@@ -70,7 +85,12 @@
     { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0 },
     { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0 },
     { "type": "image_picker", "id": "image", "label": "Background image" },
-    { "type": "range", "id": "height", "label": "Height", "min": 50, "max": 100, "step": 5, "unit": "vh", "default": 100 },
+    { "type": "image_picker", "id": "image_mobile", "label": "Background image for phones (optional, portrait works best)" },
+    { "type": "range", "id": "image_focus_x", "label": "Image focus - horizontal", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50, "info": "Which part of the image stays visible when it is cropped." },
+    { "type": "range", "id": "image_focus_y", "label": "Image focus - vertical", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "height", "label": "Height (desktop)", "min": 50, "max": 100, "step": 5, "unit": "vh", "default": 100 },
+    { "type": "range", "id": "height_mobile", "label": "Height (phone and tablet)", "min": 50, "max": 100, "step": 5, "unit": "vh", "default": 85 },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on phones", "default": false },
     { "type": "range", "id": "overlay", "label": "Dark overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 40 },
     { "type": "color", "id": "text_color", "label": "Text colour", "default": "#ffffff" },
     { "type": "header", "content": "Running text on the banner" },

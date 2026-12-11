@@ -15,6 +15,7 @@
         "pt": 0,
         "pb": 0,
         "image": "shopify://shop_images/Hero_Banner_HD.jpg",
+        "hide_mobile": false,
         "height": 100,
         "overlay": 40,
         "text_color": "#ffffff",
