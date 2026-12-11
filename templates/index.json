@@ -15,8 +15,12 @@
         "pt": 0,
         "pb": 0,
         "image": "shopify://shop_images/Hero_Banner_HD.jpg",
-        "hide_mobile": false,
+        "image_mobile": "shopify://shop_images/Hero_Banner_Mobile_HD.jpg",
+        "image_focus_x": 50,
+        "image_focus_y": 50,
         "height": 100,
+        "height_mobile": 85,
+        "hide_mobile": false,
         "overlay": 40,
         "text_color": "#ffffff",
         "marquee_text": "Hikabae",
@@ -102,6 +106,7 @@
         "m9"
       ],
       "settings": {
+        "hide_mobile": true,
         "heading": "Discover Signature Collections",
         "link_label": "Explore All Collections",
         "link_url": "shopify://collections/all-products",
