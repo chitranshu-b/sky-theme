@@ -163,13 +163,24 @@
   .sk-fp__tab-c p { margin: 0; } .sk-fp__tab-c ul { margin: 0; padding-left: 20px; list-style: disc; } .sk-fp__tab-c li:not(:last-child) { margin-bottom: 21px; } .sk-fp__tab-c strong { font-weight: 700; }
   @media (max-width: 989px) {
     .sk-fp { --fp-media: 100%; }
-    .sk-fp__grid { flex-direction: column; } .sk-fp__media { flex: none; max-width: none; width: 100%; flex-direction: column-reverse; }
-    .sk-fp__stage { margin-left: 0; }
-    .sk-fp__thumbs { position: static; width: 100%; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 6px 16px; }
-    .sk-fp__thumbs button { flex: 0 0 90px; height: 90px; }
-    .sk-fp__info { width: 100%; padding: 16px; } .sk-fp__media { position: relative; top: auto; }
+    .sk-fp__grid { flex-direction: column; } .sk-fp__media { flex: none; max-width: none; width: 100%; position: relative; top: auto; display: block; }
+    .sk-fp__thumbs, .sk-fp__arrows { display: none; }
+    .sk-fp__stage { margin-left: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .sk-fp__stage::-webkit-scrollbar { display: none; }
+    .sk-fp__stage img { position: static; flex: 0 0 100%; width: 100%; height: 100%; opacity: 1; scroll-snap-align: start; scroll-snap-stop: always; }
+    .sk-fp__info { width: 100%; padding: 0; }
+    .sk-fp__disc-btn { padding: 15px 30px; } .sk-fp__disc-body > div { padding-left: 30px; padding-right: 30px; }
+    .sk-fp__title { font-size: 20px; line-height: 25px; }
   }
-  @media (max-width: 599px) { .sk-fp__card { padding: 20px; } .sk-fp__disc-btn { padding: 15px 20px; } .sk-fp__disc-body > div { padding-left: 20px; padding-right: 20px; } .sk-fp__title { font-size: 24px; line-height: 30px; } }
+  @media (max-width: 599px) {
+    .sk-fp__card { padding: 20px; border-radius: 20px 20px 0 0; }
+    .sk-fp__title { font-size: 22px; line-height: 26.4px; }
+    .sk-fp__desc { font-size: 12px; line-height: 16.2px; }
+    .sk-fp__now { font-size: 12px; line-height: 16.2px; }
+    .sk-fp__opt legend { font-size: 12px; line-height: 18px; }
+    .sk-fp__pill { font-size: 12px; }
+    .sk-fp__qty { flex: 0 0 100px; width: 100px; height: 42px; } .sk-fp__add { height: 42px; font-size: 12px; }
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -181,10 +192,13 @@
       var idInput = this.querySelector('[data-id]'), add = this.querySelector('[data-add]'), price = this.querySelector('[data-price]'), cmp = this.querySelector('[data-compare]');
       var thumbs = this.querySelectorAll('[data-thumb]'), imgs = this.querySelectorAll('[data-img]'), cur = 0;
       var stockLine = this.querySelector('[data-stock-line]');
+      var stage = this.querySelector('[data-stage]'), st;
+      if (stage) stage.addEventListener('scroll', function () { clearTimeout(st); st = setTimeout(function () { if (!window.matchMedia('(max-width: 989px)').matches || !stage.clientWidth) return; var i = Math.round(stage.scrollLeft / stage.clientWidth); if (i !== cur) { cur = i; thumbs.forEach(function (t) { t.classList.toggle('is-active', t.dataset.thumb === String(cur)); }); imgs.forEach(function (m) { m.classList.toggle('is-active', m.dataset.img === String(cur)); }); } }, 80); }, { passive: true });
       function show(i) {
         if (!imgs.length) return; cur = (+i + imgs.length) % imgs.length;
         thumbs.forEach(function (t) { var on = t.dataset.thumb === String(cur); t.classList.toggle('is-active', on); if (on) { var box = t.parentNode; if (box.scrollHeight > box.clientHeight + 2 && box.scrollWidth <= box.clientWidth + 2) box.scrollTo({ top: t.offsetTop - 6, behavior: 'smooth' }); else if (box.scrollWidth > box.clientWidth + 2) box.scrollTo({ left: t.offsetLeft - 16, behavior: 'smooth' }); } });
         imgs.forEach(function (m) { m.classList.toggle('is-active', m.dataset.img === String(cur)); });
+        if (stage && window.matchMedia('(max-width: 989px)').matches) { var w = stage.clientWidth; if (Math.abs(stage.scrollLeft - cur * w) > 2) stage.scrollTo({ left: cur * w, behavior: 'smooth' }); }
       }
       thumbs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.thumb); }); });
       this.querySelectorAll('[data-nav]').forEach(function (b) { b.addEventListener('click', function () { show(cur + +b.dataset.nav); }); });
