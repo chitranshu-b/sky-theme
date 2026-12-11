@@ -240,7 +240,7 @@
   .sk-hd[data-solid-forced="true"] .sk-hd__spacer, .sk-hd[data-transparent="false"] .sk-hd__spacer { height: calc(var(--sk-header-h) + var(--sk-ann-h, 0px)); }
   .sk-hd[data-transparent="false"] .sk-hd__bar { background: var(--sk-bg); color: #000; }
   .sk-hd.is-hidden .sk-hd__bar { transform: translateY(-100%); }
-  .sk-hd__bar { transition: transform .5s cubic-bezier(.6,0,.4,1), opacity .5s cubic-bezier(.6,0,.4,1), background .35s, color .35s, box-shadow .35s; }
+  .sk-hd__bar { transition: transform .3s cubic-bezier(.4,0,.2,1), opacity .3s cubic-bezier(.4,0,.2,1), background .35s, color .35s, box-shadow .35s; }
 
   .sk-drawer, .sk-search { position: fixed; inset: 0; z-index: 90; }
   .sk-drawer[hidden], .sk-search[hidden] { display: none; }
@@ -384,16 +384,9 @@
         document.documentElement.style.setProperty('--sk-ann-h', ah + 'px');
         document.documentElement.style.setProperty('--sk-ann-top', Math.max(0, ah - y) + 'px');
         self.classList.toggle('is-scrolled', y > ah + 20);
-        var hideAt = 400;
-        if (window.matchMedia('(max-width: 1024px)').matches) {
-          /* same thresholds as the original theme (phone + tablet) */
-          var scrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          var sa = scrollable > 0 && scrollable < 500 ? scrollable * 0.5 : (scrollable >= 500 ? Math.min(560, Math.max(450, Math.min(500, scrollable * 0.1))) : 500);
-          var extra = scrollable <= 0 ? 320 : (scrollable < 1200 ? Math.max(200, scrollable * 0.28) : Math.min(480, Math.max(280, scrollable * 0.1, window.innerHeight * 0.28)));
-          hideAt = scrollable > 0 ? Math.min(sa + extra, Math.max(sa + 24, scrollable - 20)) : sa + extra;
-        }
-        if (y > hideAt && y > lastY + 4) self.classList.add('is-hidden');
-        else if (y < lastY - 4 || y <= hideAt) self.classList.remove('is-hidden');
+        var hideAt = window.matchMedia('(max-width: 1024px)').matches ? 100 : 400; /* phone + tablet: hide after a short scroll */
+        if (y > hideAt && y > lastY + 2) self.classList.add('is-hidden');
+        else if (y < lastY - 2 || y <= hideAt) self.classList.remove('is-hidden');
         lastY = y;
       }
       (window.Sky && Sky.onScroll ? Sky.onScroll : function (f) { window.addEventListener('scroll', f, { passive: true }); f(); })(update);
